@@ -109,13 +109,20 @@ const FERIADOS = [
   // Feriado municipal, Carnaval, Corpus Christi etc.: acrescentar a data aqui (AAAA-MM-DD).
 ];
 
-/** Conta dias do dia 1 ate `ate`, excluindo domingos e feriados (sabado conta). */
+// Dias em que as lojas abrem so meio periodo: contam como MEIO dia util.
+// Para acrescentar outro, por a data aqui (AAAA-MM-DD).
+const MEIO_PERIODO = ['2026-12-24', '2026-12-31'];
+
+/** Dia util com virgula para exibir (22.5 -> "22,5"). */
+const fmtDU = n => String(n).replace('.', ',');
+
+/** Conta dias do dia 1 ate `ate`, excluindo domingos e feriados (sabado conta; meio periodo vale 0,5). */
 function diasUteis(ano, mes, ate) {
   let n = 0;
   for (let d = 1; d <= ate; d++) {
     if (new Date(Date.UTC(ano, mes - 1, d)).getUTCDay() === 0) continue;
     if (FERIADOS.includes(iso(ano, mes, d))) continue;
-    n++;
+    n += MEIO_PERIODO.includes(iso(ano, mes, d)) ? 0.5 : 1;
   }
   return n;
 }
@@ -403,13 +410,13 @@ async function main() {
     // Período do cabeçalho acompanha o mês corrente (antes ficava preso no mês anterior).
     html = trocar(html, /Período: \d{2}\/\d{2}\/\d{4} a \d{2}\/\d{2}\/\d{4}/,
       `Período: 01/${String(t.mes).padStart(2, '0')}/${t.ano} a ${String(ultimoDia(t.ano, t.mes)).padStart(2, '0')}/${String(t.mes).padStart(2, '0')}/${t.ano}`, 'Período do cabeçalho');
-    html = trocar(html, /const DIAS_UTEIS_DECORRIDOS = \d+;/,
+    html = trocar(html, /const DIAS_UTEIS_DECORRIDOS = [\d.]+;/,
       `const DIAS_UTEIS_DECORRIDOS = ${decorridos};`, 'DIAS_UTEIS_DECORRIDOS');
-    html = trocar(html, /const DIAS_UTEIS_TOTAL = \d+;/,
+    html = trocar(html, /const DIAS_UTEIS_TOTAL = [\d.]+;/,
       `const DIAS_UTEIS_TOTAL = ${totalDU};`, 'DIAS_UTEIS_TOTAL');
     html = trocar(html,
-      /<div class="label">Média por dia útil \(\d+\/\d+\)<\/div>\s*<div class="value gold">[^<]*<\/div>/,
-      `<div class="label">Média por dia útil (${decorridos}/${totalDU})</div>\n        ` +
+      /<div class="label">Média por dia útil \([\d.,]+\/[\d.,]+\)<\/div>\s*<div class="value gold">[^<]*<\/div>/,
+      `<div class="label">Média por dia útil (${fmtDU(decorridos)}/${fmtDU(totalDU)})</div>\n        ` +
       `<div class="value gold">${brl(media)}</div>`, 'KPI Média por dia útil');
 
     // --- Passo 4: validação antes de gravar ---
@@ -440,7 +447,7 @@ async function main() {
     });
     fs.writeFileSync('resumo.txt',
       `Hoje: ${brl(totalHoje)} (${atendHoje} atendimentos)\n` +
-      `Mês: ${brl(acumulado)} · dia útil ${decorridos}/${totalDU}\n` +
+      `Mês: ${brl(acumulado)} · dia útil ${fmtDU(decorridos)}/${fmtDU(totalDU)}\n` +
       `Zeradas hoje: ${LOJAS.filter(l => hoje[l].atend === 0).join(', ') || 'nenhuma'}\n`);
     log('index.html atualizado com sucesso');
   } catch (e) {
