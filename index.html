@@ -196,7 +196,7 @@
       <div class="eyebrow">Faturômetro · Rede Diniz</div>
       <h1>Painel de Vendas</h1>
       <div class="sub">Período: 01/12/2026 a 31/12/2026 · 7 lojas</div>
-      <div class="updated"><span class="dot"></span> Atualizado em 01/12/2026 às 11:14</div>
+      <div class="updated"><span class="dot"></span> Atualizado em 01/12/2026 às 12:14</div>
     </div>
   </div>
 
@@ -234,8 +234,8 @@
 
     <div class="kpis">
       <div class="kpi">
-        <div class="label">Média por dia útil (1/26)</div>
-        <div class="value gold">R$ 8.861,00</div>
+        <div class="label">Média por dia útil (1/25)</div>
+        <div class="value gold">R$ 13.076,00</div>
         <div class="foot">Ritmo médio dos dias úteis já passados</div>
       </div>
       <div class="kpi">
@@ -302,7 +302,7 @@ if(sessionStorage.getItem('dinizAuth') === '1'){
 </script>
 <script>
 const DIAS_UTEIS_DECORRIDOS = 1;// dias úteis já passados no mês (não conta domingo)
-const DIAS_UTEIS_TOTAL = 26;      // total de dias úteis do mês — atualize aqui a cada consulta
+const DIAS_UTEIS_TOTAL = 25;      // total de dias úteis do mês — atualize aqui a cada consulta
 
 // Saldo do mês já FECHADO até o dia anterior (por loja) — recalculado só na 1ª execução
 // de cada dia (consultando o BI com filtro dia 1 até ontem). Nas demais execuções do
@@ -339,15 +339,15 @@ const PREV_PERIOD = {
 // Vendas de HOJE (não confundir com o acumulado do mês) — atualizado a cada execução automática,
 // usando o filtro de data "hoje" no painel Faturômetro. Total e atendimentos por loja.
 const TODAY = {
-  total: 8861.00,
-  atend: 7,
+  total: 13076.00,
+  atend: 10,
   stores: {
-    "Loja 01": {total: 3541.00, atend: 1},
+    "Loja 01": {total: 5431.00, atend: 2},
     "Loja 02": {total: 0.00, atend: 0},
-    "Loja 03": {total: 0.00, atend: 0},
+    "Loja 03": {total: 425.00, atend: 1},
     "Loja 04": {total: 1400.00, atend: 2},
     "Loja 05": {total: 0.00, atend: 0},
-    "Loja 06": {total: 970.00, atend: 2},
+    "Loja 06": {total: 2870.00, atend: 3},
     "Loja 07": {total: 2950.00, atend: 2},
   },
 };
