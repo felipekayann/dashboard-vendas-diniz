@@ -373,6 +373,8 @@ const WORKER = 'https://dashboard-diniz-agendador.felipekayann.workers.dev';
 
 const brl = n => n.toLocaleString('pt-BR', { style:'currency', currency:'BRL' });
 const pct = n => n.toLocaleString('pt-BR', { minimumFractionDigits:1, maximumFractionDigits:1 });
+// Dia útil pode ser quebrado (24 e 31/12 contam meio dia): mostra com vírgula.
+const fdu = n => String(n).replace('.', ',');
 
 // Fonte dos numeros: o cofre quando responder; senao os valores deste arquivo.
 let FONTE = {
@@ -440,7 +442,7 @@ function desenhar() {
   const totalMes = lojas.reduce(function (s,x) { return s + x.net; }, 0);
   const projMes = lojas.reduce(function (s,x) { return s + x.projection; }, 0);
   document.getElementById('monthTotal').textContent = brl(totalMes);
-  document.getElementById('monthDaysLabel').textContent = 'Mês inteiro · dia útil ' + du.decorridos + ' de ' + du.total;
+  document.getElementById('monthDaysLabel').textContent = 'Mês inteiro · dia útil ' + fdu(du.decorridos) + ' de ' + fdu(du.total);
   document.getElementById('monthProjection').textContent = brl(projMes);
 
   const prev = FONTE.prevPeriod;
@@ -482,7 +484,7 @@ function desenhar() {
   const kpis = document.querySelectorAll('.kpis .kpi');
   if (kpis.length >= 2) {
     const bruto = lojas.reduce(function (s,x) { return s + x.total; }, 0);
-    kpis[0].querySelector('.label').textContent = 'Média por dia útil (' + du.decorridos + '/' + du.total + ')';
+    kpis[0].querySelector('.label').textContent = 'Média por dia útil (' + fdu(du.decorridos) + '/' + fdu(du.total) + ')';
     kpis[0].querySelector('.value').textContent = brl(bruto / du.decorridos);
     const totDev = lojas.reduce(function (s,x) { return s + x.devol; }, 0);
     kpis[1].querySelector('.value').textContent = brl(totDev);
