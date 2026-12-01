@@ -174,6 +174,7 @@
   }
   .super-line b{font-weight:800;}
   .super-line.super-done{color:#12603a; background:#e3f6ea; border-color:#a8dcbd;}
+  .super-line.ouro-done{color:#5c3d00; background:#FDB913; border-color:#d99a00;}
 </style>
 </head>
 <body>
@@ -363,9 +364,10 @@ const storeMeta = [
   {name:"Loja 07", meta:110000, devol:0},
 ];
 
-// Metas: super meta = meta + 20 mil; mega meta = super meta + 20 mil.
+// Metas: super meta = meta + 20 mil; mega meta = super meta + 20 mil; meta ouro = mega meta + 20 mil.
 const SUPER_META_EXTRA = 20000;
 const MEGA_META_EXTRA  = 40000;
+const OURO_META_EXTRA  = 60000;
 
 const WORKER = 'https://dashboard-diniz-agendador.felipekayann.workers.dev';
 
@@ -392,6 +394,7 @@ function calcular() {
     const net = Math.round((total - devol) * 100) / 100;
     const superMeta = s.meta + SUPER_META_EXTRA;
     const megaMeta = s.meta + MEGA_META_EXTRA;
+    const ouroMeta = s.meta + OURO_META_EXTRA;
     return {
       name: s.name, meta: s.meta, devol: devol, total: total,
       atend: base.atend + hj.atend, net: net,
@@ -401,6 +404,8 @@ function calcular() {
       superPct: Math.round((net / superMeta) * 1000) / 10,
       megaMeta: megaMeta, megaFalta: Math.round((megaMeta - net) * 100) / 100,
       megaPct: Math.round((net / megaMeta) * 1000) / 10,
+      ouroMeta: ouroMeta, ouroFalta: Math.round((ouroMeta - net) * 100) / 100,
+      ouroPct: Math.round((net / ouroMeta) * 1000) / 10,
     };
   });
 }
@@ -452,8 +457,10 @@ function desenhar() {
   lista.innerHTML = '';
   porNome.forEach(function (s) {
     let extra = '';
-    if (s.net >= s.megaMeta) {
-      extra = '<div class="super-line super-done">👑 MEGA META batida (' + brl(s.megaMeta) + ') · ' + brl(s.net - s.megaMeta) + ' acima</div>';
+    if (s.net >= s.ouroMeta) {
+      extra = '<div class="super-line super-done ouro-done">🥇 META OURO batida (' + brl(s.ouroMeta) + ') · ' + brl(s.net - s.ouroMeta) + ' acima</div>';
+    } else if (s.net >= s.megaMeta) {
+      extra = '<div class="super-line super-done">👑 Mega meta batida · Meta ouro ' + brl(s.ouroMeta) + ' · faltam <b>' + brl(s.ouroFalta) + '</b> (' + pct(s.ouroPct) + '%)</div>';
     } else if (s.net >= s.superMeta) {
       extra = '<div class="super-line super-done">🏆 Super meta batida · Mega meta ' + brl(s.megaMeta) + ' · faltam <b>' + brl(s.megaFalta) + '</b> (' + pct(s.megaPct) + '%)</div>';
     } else if (s.net >= s.meta) {
