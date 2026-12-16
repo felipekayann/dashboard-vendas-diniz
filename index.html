@@ -196,7 +196,7 @@
       <div class="eyebrow">Faturômetro · Rede Diniz</div>
       <h1>Painel de Vendas</h1>
       <div class="sub">Período: 01/12/2026 a 31/12/2026 · 7 lojas</div>
-      <div class="updated"><span class="dot"></span> Atualizado em 15/12/2026 às 19:14</div>
+      <div class="updated"><span class="dot"></span> Atualizado em 16/12/2026 às 08:13</div>
     </div>
   </div>
 
@@ -234,8 +234,8 @@
 
     <div class="kpis">
       <div class="kpi">
-        <div class="label">Média por dia útil (13/25)</div>
-        <div class="value gold">R$ 40.215,47</div>
+        <div class="label">Média por dia útil (14/25)</div>
+        <div class="value gold">R$ 37.461,50</div>
         <div class="foot">Ritmo médio dos dias úteis já passados</div>
       </div>
       <div class="kpi">
@@ -301,54 +301,54 @@ if(sessionStorage.getItem('dinizAuth') === '1'){
 }
 </script>
 <script>
-const DIAS_UTEIS_DECORRIDOS = 13;// dias úteis já passados no mês (não conta domingo)
+const DIAS_UTEIS_DECORRIDOS = 14;// dias úteis já passados no mês (não conta domingo)
 const DIAS_UTEIS_TOTAL = 25;      // total de dias úteis do mês — atualize aqui a cada consulta
 
 // Saldo do mês já FECHADO até o dia anterior (por loja) — recalculado só na 1ª execução
 // de cada dia (consultando o BI com filtro dia 1 até ontem). Nas demais execuções do
 // mesmo dia isso permanece igual, e só o TODAY abaixo muda.
-const MONTH_BASE_DATE = "2026-12-14"; // até este dia (inclusive) o saldo abaixo já está fechado
+const MONTH_BASE_DATE = "2026-12-15"; // até este dia (inclusive) o saldo abaixo já está fechado
 const MONTH_BASE = {
-  "Loja 01": {total: 118126.96, atend: 90},
-  "Loja 02": {total: 52043.40, atend: 46},
-  "Loja 03": {total: 63273.00, atend: 39},
-  "Loja 04": {total: 101138.00, atend: 61},
-  "Loja 05": {total: 37301.00, atend: 24},
-  "Loja 06": {total: 49519.80, atend: 42},
-  "Loja 07": {total: 65261.90, atend: 47},
+  "Loja 01": {total: 127561.96, atend: 97},
+  "Loja 02": {total: 54293.40, atend: 48},
+  "Loja 03": {total: 67243.00, atend: 43},
+  "Loja 04": {total: 111855.00, atend: 68},
+  "Loja 05": {total: 43191.00, atend: 28},
+  "Loja 06": {total: 52354.80, atend: 44},
+  "Loja 07": {total: 67961.90, atend: 49},
 };
 
 // Comparativo: MESMO PERÍODO DO MÊS ANTERIOR (dia 1 até o mesmo dia de hoje, mês passado).
 // Atualizado 1x/dia pela automação (junto com o MONTH_BASE), consultando o BI com o
 // filtro do mês anterior. Vendas brutas (sem descontar devoluções), igual ao BI.
 const PREV_PERIOD = {
-  label: "01/11 a 15/11",
-  total: 482295.54,
-  atend: 356,
+  label: "01/11 a 16/11",
+  total: 524930.14,
+  atend: 388,
   stores: {
-    "Loja 01": 126693.00,
-    "Loja 02": 55440.50,
-    "Loja 03": 70448.00,
-    "Loja 04": 85909.00,
-    "Loja 05": 30654.00,
-    "Loja 06": 36358.02,
-    "Loja 07": 76793.02,
+    "Loja 01": 140252.60,
+    "Loja 02": 63530.50,
+    "Loja 03": 75678.00,
+    "Loja 04": 89309.00,
+    "Loja 05": 33489.00,
+    "Loja 06": 36958.02,
+    "Loja 07": 85713.02,
   },
 };
 
 // Vendas de HOJE (não confundir com o acumulado do mês) — atualizado a cada execução automática,
 // usando o filtro de data "hoje" no painel Faturômetro. Total e atendimentos por loja.
 const TODAY = {
-  total: 36137.00,
-  atend: 27,
+  total: 0.00,
+  atend: 0,
   stores: {
-    "Loja 01": {total: 7775.00, atend: 6},
-    "Loja 02": {total: 2250.00, atend: 2},
-    "Loja 03": {total: 3970.00, atend: 4},
-    "Loja 04": {total: 10717.00, atend: 7},
-    "Loja 05": {total: 5890.00, atend: 4},
-    "Loja 06": {total: 2835.00, atend: 2},
-    "Loja 07": {total: 2700.00, atend: 2},
+    "Loja 01": {total: 0.00, atend: 0},
+    "Loja 02": {total: 0.00, atend: 0},
+    "Loja 03": {total: 0.00, atend: 0},
+    "Loja 04": {total: 0.00, atend: 0},
+    "Loja 05": {total: 0.00, atend: 0},
+    "Loja 06": {total: 0.00, atend: 0},
+    "Loja 07": {total: 0.00, atend: 0},
   },
 };
 
