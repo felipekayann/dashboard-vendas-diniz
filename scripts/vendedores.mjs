@@ -191,8 +191,12 @@ export function gravarVendedores({ respostas, textos, totalMes, lojasMes, metas,
 
     const vendidoPor = new Map();          // vendedor do equipes.json -> valor
     const semLoja = [];
+    const foraDaTv = [];
     const repetidos = [];
+    const ignorar = (cfg.fora_da_tv || []).map(semAcento);
     for (const [nomeBI, valor] of escolhido.valores) {
+      const nb = semAcento(nomeBI);
+      if (ignorar.some(k => nb === k || nb.startsWith(k + ' '))) { foraDaTv.push(nomeBI); continue; }
       const v = ligar(nomeBI, equipe);
       if (!v) { semLoja.push({ nome_bi: nomeBI, vendido: Math.round(valor * 100) / 100 }); continue; }
       if (vendidoPor.has(v)) repetidos.push(nomeBI);
@@ -213,12 +217,14 @@ export function gravarVendedores({ respostas, textos, totalMes, lojasMes, metas,
         }),
       })),
       sem_loja: semLoja.sort((a, b) => b.vendido - a.vendido),
+      fora_da_tv: foraDaTv,
       nomes_juntados: repetidos,
     };
 
     fs.writeFileSync(ARQ_SAIDA, JSON.stringify(saida, null, 2) + '\n', 'utf8');
     log(`vendedores.json gravado: ${vendidoPor.size} vendedores ligados a uma loja, ${semLoja.length} sem loja`);
     if (semLoja.length) log('  sem loja: ' + semLoja.map(s => s.nome_bi).join(', '));
+    if (foraDaTv.length) log('  fora da TV (equipes.json): ' + foraDaTv.join(', '));
     return true;
   } catch (e) {
     log('falhou (o Faturômetro segue normal):', e.message);
