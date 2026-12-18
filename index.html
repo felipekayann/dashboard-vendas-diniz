@@ -550,6 +550,10 @@ document.getElementById('devolBtn').addEventListener('click', async function () 
 });
 
 carregar();
+// Busca os números de novo a cada 2 minutos e quando a aba volta a aparecer,
+// para a página aberta (ou na TV) mostrar a atualização de hora em hora sem F5.
+setInterval(carregar, 2 * 60 * 1000);
+document.addEventListener('visibilitychange', function () { if (!document.hidden) carregar(); });
 </script>
 
 </body>

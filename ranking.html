@@ -217,10 +217,11 @@ function loja(){
 
 carregar();
 if(!fixa)setInterval(()=>{if(LOJAS.length){idx=(idx+1)%LOJAS.length;loja()}},12000);
-// busca os números novos a cada 10 minutos (o Faturômetro grava de hora em hora)
-setInterval(carregar,10*60*1000);
+// busca os números novos a cada 2 minutos e quando a aba volta a aparecer (o Faturômetro grava de hora em hora)
+setInterval(carregar,2*60*1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)carregar()});
 // se a tela for melhorada, recarrega sozinha
-const VERSAO='3';
+const VERSAO='4';
 setInterval(async()=>{try{const t=await (await fetch('ranking.html?t='+Date.now(),{cache:'no-store'})).text();const m=t.match(/const VERSAO='(\d+)'/);if(m&&m[1]!==VERSAO)location.reload()}catch(e){}},10*60*1000);
 // recarrega a página uma vez por dia, de madrugada, para pegar melhorias da tela
 setInterval(()=>{const h=new Date();if(h.getHours()===4&&h.getMinutes()<10)location.reload()},10*60*1000);
