@@ -27,12 +27,12 @@ export function gravarRespostas(page) {
   page.on('response', async r => {
     try {
       if (!/dataweb\.com\.br/i.test(r.url())) return;
-      if (r.request().resourceType() === 'document') return;
+      const tipo = r.request().resourceType();
+      if (tipo !== 'xhr' && tipo !== 'fetch') return;
       const ct = (r.headers()['content-type'] || '').toLowerCase();
-      if (!/json|text\/plain|javascript/.test(ct)) return;
       const txt = await r.text();
       if (txt.length < 20 || txt.length > 8_000_000) return;
-      lista.push({ url: r.url(), txt });
+      lista.push({ url: r.url(), txt, ct, metodo: r.request().method() });
       if (lista.length > 400) lista.shift();
     } catch { /* resposta que não dá para ler: ignora */ }
   });
@@ -154,13 +154,15 @@ export function gravarVendedores({ respostas, totalMes, lojasMes, metas, carimbo
     const escolhido = avaliados.find(c => c.erro <= 0.01);
     if (!escolhido) {
       log('não achei a lista de vendedores que bate com o total do mês; vendedores.json não foi alterado');
-      // Pista para ajustar a leitura: onde os nomes apareceram.
-      for (const { url, txt } of respostas) {
+      // Pista para ajustar a leitura: o que o BI mandou e onde os nomes apareceram.
+      for (const { url, txt, ct, metodo } of respostas) {
         const T = semAcento(txt);
-        const k = conhecidos.find(c => T.includes(c));
-        if (!k) continue;
-        const i = T.indexOf(k);
-        log(`  nomes em ${url.slice(0, 120)} (${txt.length} caracteres): ...${txt.slice(Math.max(0, i - 200), i + 200).replace(/\s+/g, ' ')}...`);
+        const k = conhecidos.find(c => new RegExp('\\b' + c + '\\b').test(T));
+        log(`  resposta ${metodo} ${url.replace(/\?.*$/, '').slice(-90)} [${ct}] ${txt.length} caracteres${k ? ' - tem ' + k : ''}`);
+        if (k) {
+          const i = txt.toUpperCase().indexOf(k);
+          log(`    ...${txt.slice(Math.max(0, i - 300), i + 300).replace(/\s+/g, ' ')}...`);
+        }
       }
       return false;
     }
@@ -199,6 +201,40 @@ export function gravarVendedores({ respostas, totalMes, lojasMes, metas, carimbo
   } catch (e) {
     log('falhou (o Faturômetro segue normal):', e.message);
     return false;
+  }
+}
+
+/**
+ * Rola até o gráfico "Faturômetro por vendedor" (o BI só carrega o que está
+ * visível) e devolve os textos do gráfico, para diagnóstico e leitura.
+ */
+export async function textosDoGrafico(page) {
+  try {
+    await page.evaluate(() => {
+      const alvo = [...document.querySelectorAll('div')].find(e => e.childElementCount < 6 && /por vendedor/i.test(e.textContent || '') && (e.textContent || '').length < 80);
+      if (alvo) alvo.scrollIntoView({ block: 'center' });
+    });
+    await page.waitForTimeout(6_000);
+    const r = await page.evaluate(() => {
+      const caixas = [...document.querySelectorAll('div')].filter(e => /Fatur.metro por vendedor/i.test(e.textContent || '') && e.querySelector('svg'));
+      caixas.sort((a, b) => a.textContent.length - b.textContent.length);
+      const c = caixas[0];
+      if (!c) return { achou: false };
+      return { achou: true, textos: [...c.querySelectorAll('svg text')].map(t => t.textContent.trim()).filter(Boolean), titulos: [...c.querySelectorAll('[aria-label],[title]')].slice(0, 20).map(e => e.getAttribute('aria-label') || e.getAttribute('title')) };
+    });
+    // Volta a tela para o topo, como estava, antes dos filtros de data.
+    await page.evaluate(() => {
+      const topo = [...document.querySelectorAll('div')].find(e => /Resumo fatur.metro/i.test(e.textContent || '') && (e.textContent || '').length < 60);
+      if (topo) topo.scrollIntoView({ block: 'start' });
+      window.scrollTo(0, 0);
+    }).catch(() => {});
+    if (!r.achou) { log('gráfico "Faturômetro por vendedor" não encontrado na tela'); return null; }
+    log(`gráfico por vendedor: ${r.textos.length} textos: ${r.textos.slice(0, 80).join(' | ')}`);
+    if (r.titulos.length) log(`  rótulos: ${r.titulos.join(' | ')}`);
+    return r.textos;
+  } catch (e) {
+    log('leitura da tela do gráfico falhou:', e.message);
+    return null;
   }
 }
 
