@@ -15,6 +15,7 @@
 import { chromium } from 'playwright';
 import fs from 'node:fs';
 import path from 'node:path';
+import { gravarRespostas, gravarVendedores, lerMetas } from './vendedores.mjs';
 
 const TZ = 'America/Sao_Paulo';
 const BI_URL = 'https://bi.dataweb.com.br/database/0/dashboard/view?id=Faturometro';
@@ -326,6 +327,8 @@ async function main() {
 
   try {
     await login(page);
+    // Guarda o que o BI manda para a tela, para ler o gráfico de vendedores sem consulta extra.
+    const respostasBI = gravarRespostas(page);
     await abrirFaturometro(page);
 
     // Estado padrão do BI (mês todo), lido ANTES de filtrar: serve de referência para
@@ -334,6 +337,17 @@ async function main() {
     const padrao = await lerResumo(page, true);
     const iguais = (a, b) => LOJAS.every(l => a[l].total === b[l].total && a[l].atend === b[l].atend);
     const somaT = o => LOJAS.reduce((s, l) => s + o[l].total, 0);
+
+    // --- Ranking dos vendedores (mês até agora). Nunca derruba a atualização. ---
+    await page.waitForTimeout(3_000);
+    gravarVendedores({
+      respostas: respostasBI,
+      totalMes: somaT(padrao),
+      lojasMes: padrao,
+      metas: lerMetas(html),
+      carimbo: `${String(t.dia).padStart(2, '0')}/${String(t.mes).padStart(2, '0')}/${t.ano} às ${t.hora}:${t.min}`,
+      mesISO: `${t.ano}-${String(t.mes).padStart(2, '0')}`,
+    });
 
     // --- Passo 1: vendas de HOJE (toda execução) ---
     let hoje = null;

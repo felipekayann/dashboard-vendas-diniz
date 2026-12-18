@@ -66,11 +66,13 @@ jobs:
           git config user.email "actions@github.com"
           # Arquivos auxiliares não vão para o repositório.
           rm -f resumo.txt erro.png
-          if git diff --quiet -- index.html; then
-            echo "Nada mudou no index.html — nada a commitar."
+          git add index.html
+          # Ranking dos vendedores para a TV (só existe se a leitura deu certo).
+          if [ -f vendedores.json ]; then git add vendedores.json; fi
+          if git diff --cached --quiet; then
+            echo "Nada mudou — nada a commitar."
             exit 0
           fi
           AGORA=$(TZ=America/Sao_Paulo date '+%d/%m %H:%M')
-          git add index.html
           git commit -m "Atualização automática $AGORA"
           git push

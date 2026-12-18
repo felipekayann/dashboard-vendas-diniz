@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrida de vendas Diniz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--red:#C4161C;--beige:#E4D2BC;--orange:#F58220;--gold:#FDB913;
+--bg:light-dark(#ffffff,#170c0d);--panel:light-dark(#f4ebe0,#241415);--ink:light-dark(#1d1415,#f6ede3);--soft:light-dark(#6b5a55,#c9b6a6);--track:light-dark(#e4d2bc,#3a2526);--line:light-dark(#d8c4ac,#4a3132)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 clamp(14px,1.05vw,22px)/1.3 Archivo,system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column}
+header{background:var(--red);color:#fff;display:flex;align-items:center;gap:2vw;padding:1.4vh max(2vw,16px);flex-wrap:wrap}
+.logo{font-weight:800;font-size:clamp(20px,2vw,40px);letter-spacing:-.02em;line-height:1}
+.logo span{display:block;font-weight:500;font-size:.42em;letter-spacing:0;opacity:.85}
+h1{margin:0;font-size:clamp(22px,2.3vw,48px);line-height:1.05;font-weight:800;flex:1}
+.upd{text-align:right;font-size:clamp(13px,1vw,20px)}
+.upd b{font-size:1.5em;display:block;line-height:1.1}
+.aviso{background:var(--gold);color:#3a2300;font-weight:700;padding:.3em .7em;border-radius:99px;font-size:clamp(12px,.85vw,17px);white-space:nowrap}
+.aviso[hidden]{display:none}
+main{flex:1;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:1.6vw;padding:1.6vw max(2vw,16px)}
+section{background:var(--panel);border-radius:14px;padding:1.2vw 1.4vw;display:flex;flex-direction:column}
+h2{margin:0 0 .8vh;font-size:clamp(17px,1.45vw,30px);font-weight:800;line-height:1.1;display:flex;justify-content:space-between;gap:1em;flex-wrap:wrap;align-items:baseline}
+h2 small{font-weight:500;font-size:.6em;color:var(--soft)}
+#race{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:.5vh}
+.lane{display:grid;grid-template-columns:2.2em minmax(0,1fr) 11em;align-items:center;gap:.8vw}
+.pos{font-weight:800;font-size:1.5em;text-align:center}
+.track{position:relative;height:clamp(34px,4.6vh,62px);background:var(--track);border-radius:99px}
+.fill{position:absolute;inset:0 auto 0 0;border-radius:99px;background:var(--red);opacity:.22;transition:width 1.6s ease}
+.goal{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--ink);opacity:.55}
+.pace{position:absolute;top:-4px;bottom:-4px;width:0;border-left:3px dashed var(--orange)}
+.runner{position:absolute;bottom:2px;height:calc(100% + 18px);transform:translateX(-50%);transition:left 1.6s ease}
+.runner svg{height:100%;display:block}
+.who{line-height:1.15}
+.who b{display:block;font-size:1.05em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who span{color:var(--soft);font-size:.85em}
+.pct{font-weight:800;font-size:1.15em}
+.legend{display:flex;gap:1.5em;flex-wrap:wrap;color:var(--soft);font-size:.85em;margin-top:.8vh}
+.legend i{display:inline-block;width:1.4em;height:0;vertical-align:middle;margin-right:.4em;border-top:3px solid var(--ink);opacity:.6}
+.legend i.p{border-top:3px dashed var(--orange);opacity:1}
+#stores{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:.6vh}
+.st{display:grid;grid-template-columns:7.5em minmax(0,1fr) 5.2em;gap:.8vw;align-items:center}
+.st.on{outline:3px solid var(--red);outline-offset:4px;border-radius:8px}
+.st b{display:block;line-height:1.1}
+.st span{color:var(--soft);font-size:.82em}
+.bar{position:relative;height:clamp(22px,3vh,40px);background:var(--track);border-radius:6px}
+.bar .f{position:absolute;inset:0 auto 0 0;background:var(--red);border-radius:6px;transition:width 1.6s ease}
+.bar .t{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink);opacity:.45}
+.bar .t.g{background:var(--gold);opacity:1;width:3px}
+.st .pct{text-align:right}
+.lvl{display:block;font-size:.7em;font-weight:700;color:var(--red)}
+#storebox{grid-column:1/-1}
+#crew{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1vw}
+.card{background:var(--bg);border-radius:12px;padding:.8vw;display:grid;grid-template-columns:auto minmax(0,1fr);gap:.8vw;align-items:center;position:relative}
+.card svg{height:clamp(64px,9vh,120px);display:block}
+.card .n{position:absolute;top:.4vw;left:.6vw;font-weight:800;font-size:1.2em}
+.card b{display:block;font-size:1.1em;line-height:1.1}
+.card .v{color:var(--soft)}
+.card .pct{font-size:1.6em;display:block;line-height:1.1}
+.card .mini{height:8px;border-radius:9px;background:var(--track);margin-top:.4em;position:relative;overflow:hidden}
+.card .mini i{position:absolute;inset:0 auto 0 0;background:var(--red)}
+.dots{display:flex;gap:.4em}
+.dots i{width:.7em;height:.7em;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--red)}
+.vazio{flex:1;display:flex;align-items:center;justify-content:center;color:var(--soft);font-size:1.3em;text-align:center}
+footer{padding:0 max(2vw,16px) 1.2vh;color:var(--soft);font-size:.8em}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}.lane{grid-template-columns:2em minmax(0,1fr) 8.5em}body{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.fill,.runner,.bar .f{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Óticas Diniz<span>corrida de vendas</span></div>
+  <h1 id="title">Quem está mais perto da meta</h1>
+  <span class="aviso" id="aviso" hidden></span>
+  <div class="upd">Atualizado em<b id="upd">--:--</b><span>atualiza sozinho de hora em hora</span></div>
+</header>
+<main>
+  <section>
+    <h2>Ranking da rede <small>10 primeiros por % da meta individual</small></h2>
+    <div id="race"><div class="vazio">Carregando os números do Faturômetro…</div></div>
+    <div class="legend"><span><i></i>Meta</span><span><i class="p"></i>Onde deveria estar hoje</span></div>
+  </section>
+  <section>
+    <h2>Lojas contra a meta <small>vendido no mês</small></h2>
+    <div id="stores"></div>
+  </section>
+  <section id="storebox">
+    <h2><span id="storeTitle">Ranking da loja</span><span class="dots" id="dots"></span></h2>
+    <div id="crew"></div>
+  </section>
+</main>
+<footer>Vendas do mês até agora no Dataweb, sem descontar devoluções. A meta de cada vendedor é a meta da loja dividida pela equipe.</footer>
+<script>
+{
+const CORES={'01':'#C4161C','02':'#F58220','03':'#8a1015','04':'#b86a1a','05':'#d94a3a','06':'#7a4a2a','07':'#e06a00'};
+const DEGRAUS=[[0,'Meta'],[20000,'Super'],[40000,'Mega'],[60000,'Ouro']];
+const MESES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl=v=>'R$ '+(v>=1000?(v/1000).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+' mil':Math.round(v).toLocaleString('pt-BR'));
+const pc=x=>Math.round(x*100)+'%';
+const ini=n=>n.split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
+
+// ritmo esperado: dias de loja aberta no mês, sem domingos, Natal e Ano Novo; 24 e 31 contam meio dia
+function ritmo(d){
+  const y=d.getFullYear(),m=d.getMonth(),last=new Date(y,m+1,0).getDate();
+  let tot=0,ate=0;
+  for(let i=1;i<=last;i++){
+    const dt=new Date(y,m,i);let w=1;
+    if(dt.getDay()===0||(m===11&&i===25)||(m===0&&i===1))w=0;
+    else if(m===11&&(i===24||i===31))w=.5;
+    tot+=w;if(i<=d.getDate())ate+=w;
+  }
+  return tot?ate/tot:0;
+}
+
+function boneco(nome,cor,rank){
+  const coroa=rank===1?'<path d="M11 6 L14 0 L20 5 L26 0 L29 6 Z" fill="#FDB913" stroke="#9a6b00" stroke-width="1"/>':'';
+  const med=rank===2||rank===3?`<circle cx="33" cy="34" r="5" fill="${rank===2?'#c9ccd1':'#F58220'}" stroke="#fff" stroke-width="1.5"/>`:'';
+  return `<svg viewBox="0 0 40 60" aria-hidden="true">
+  <ellipse cx="20" cy="58" rx="12" ry="2.2" fill="#000" opacity=".18"/>
+  <path d="M8 58 L8 40 Q8 26 20 26 Q32 26 32 40 L32 58 Z" fill="${cor}"/>
+  <path d="M26 28 Q32 30 32 40 L32 58 L28 58 L28 40 Q28 32 24 28 Z" fill="#000" opacity=".15"/>
+  <circle cx="20" cy="16" r="9" fill="#f1c7a0"/>
+  <path d="M11 15 Q11 6 20 6 Q29 6 29 15 Q25 10 20 11 Q15 10 11 15 Z" fill="#3b2a22"/>
+  <circle cx="17" cy="17" r="1.1" fill="#2a1d18"/><circle cx="23" cy="17" r="1.1" fill="#2a1d18"/>
+  <path d="M17 20.5 Q20 23 23 20.5" stroke="#8a4a3a" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+  <text x="20" y="46" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="9" fill="#fff">${esc(ini(nome))}</text>
+  ${coroa}${med}</svg>`;
+}
+
+const fixa=(location.hash.match(/^#loja-(\d{2})$/)||[])[1];
+let LOJAS=[],idx=0,dados=null;
+
+async function carregar(){
+  try{
+    const r=await fetch('vendedores.json?t='+Date.now(),{cache:'no-store'});
+    if(!r.ok)throw new Error(r.status);
+    dados=await r.json();
+    LOJAS=dados.lojas.filter(l=>l.vendedores.length);
+    if(!LOJAS[idx]||(fixa&&LOJAS[idx].id!==fixa))idx=Math.max(0,LOJAS.findIndex(l=>l.id===fixa));
+    $('aviso').hidden=true;
+    montar();
+  }catch(e){
+    $('aviso').textContent='Sem conexão, mostrando a última leitura';
+    $('aviso').hidden=!dados;
+    if(!dados)$('race').innerHTML='<div class="vazio">Os números ainda não chegaram. A tela tenta de novo sozinha.</div>';
+  }
+}
+
+function montar(){
+  const agora=new Date(),r=ritmo(agora);
+  const [ano,mes]=(dados.mes||'').split('-').map(Number);
+  const mesAtual=ano===agora.getFullYear()&&mes===agora.getMonth()+1;
+  $('upd').textContent=dados.atualizado||'--';
+  $('title').textContent='Quem está mais perto da meta em '+(MESES[(mes||1)-1]);
+  if(!mesAtual){$('aviso').textContent='Ainda com os números de '+MESES[(mes||1)-1];$('aviso').hidden=false;}
+
+  const vend=LOJAS.flatMap(l=>{const mi=l.meta/l.vendedores.length;return l.vendedores.map(x=>({n:x.nome,v:x.vendido,l,p:mi?x.vendido/mi:0}))}).sort((a,b)=>b.p-a.p);
+  const MAX=1.3;
+  $('race').innerHTML=vend.slice(0,10).map((x,i)=>`<div class="lane">
+    <div class="pos">${i+1}º</div>
+    <div class="track"><div class="fill" style="width:${Math.min(x.p,MAX)/MAX*100}%"></div>
+      <div class="pace" style="left:${r/MAX*100}%"></div><div class="goal" style="left:${100/MAX}%"></div>
+      <div class="runner" style="left:${Math.max(3,Math.min(x.p,MAX)/MAX*100)}%">${boneco(x.n,CORES[x.l.id]||'#C4161C',i+1)}</div></div>
+    <div class="who"><b>${esc(x.n)}</b><span>Loja ${esc(x.l.id)} · ${brl(x.v)}</span> <span class="pct">${pc(x.p)}</span></div></div>`).join('');
+
+  $('stores').innerHTML=LOJAS.map(l=>{
+    const tot=l.vendido,ouro=l.meta+60000,p=l.meta?tot/l.meta:0;
+    const nivel=DEGRAUS.filter(([d])=>tot>=l.meta+d).pop();
+    return `<div class="st"><div><b>Loja ${esc(l.id)}</b><span>${l.nome?esc(l.nome)+' · ':''}${brl(tot)}</span></div>
+      <div class="bar"><div class="f" style="width:${Math.min(tot/ouro,1)*100}%"></div>
+      ${DEGRAUS.map(([d,n])=>`<div class="t${n==='Ouro'?' g':''}" style="left:${(l.meta+d)/ouro*100}%"></div>`).join('')}
+      <div class="pace" style="left:${r*l.meta/ouro*100}%"></div></div>
+      <div class="pct">${pc(p)}${nivel?`<span class="lvl">${nivel[1]} batida</span>`:''}</div></div>`;
+  }).join('');
+  loja();
+}
+
+function loja(){
+  const l=LOJAS[idx];if(!l)return;
+  const mi=l.meta/l.vendedores.length;
+  $('storeTitle').textContent=`Ranking da Loja ${l.id}`+(l.nome?` · ${l.nome}`:'');
+  $('dots').innerHTML=fixa?'':LOJAS.map((x,i)=>`<i class="${i===idx?'on':''}"></i>`).join('');
+  $('crew').innerHTML=[...l.vendedores].sort((a,b)=>b.vendido-a.vendido).map((x,i)=>`<div class="card"><span class="n">${i+1}º</span>
+    ${boneco(x.nome,CORES[l.id]||'#C4161C',i+1)}<div><b>${esc(x.nome)}</b><span class="v">${brl(x.vendido)} de ${brl(mi)}</span>
+    <span class="pct">${pc(mi?x.vendido/mi:0)}</span><div class="mini"><i style="width:${Math.min(mi?x.vendido/mi:0,1)*100}%"></i></div></div></div>`).join('');
+  document.querySelectorAll('.st').forEach((e,i)=>e.classList.toggle('on',i===idx));
+}
+
+carregar();
+if(!fixa)setInterval(()=>{if(LOJAS.length){idx=(idx+1)%LOJAS.length;loja()}},12000);
+// busca os números novos a cada 10 minutos (o Faturômetro grava de hora em hora)
+setInterval(carregar,10*60*1000);
+// recarrega a página uma vez por dia, de madrugada, para pegar melhorias da tela
+setInterval(()=>{const h=new Date();if(h.getHours()===4&&h.getMinutes()<10)location.reload()},10*60*1000);
+}
+</script>
+</body>
+</html>

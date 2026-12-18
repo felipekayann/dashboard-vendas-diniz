@@ -1,0 +1,12 @@
+{
+  "_como_editar": "Uma linha por vendedor, dentro da loja dele. 'nome' é como aparece na TV. 'no_bi' é o começo do nome como está no Dataweb (sem acento tanto faz). A meta de cada vendedor é a meta da loja dividida pelo número de vendedores da loja.",
+  "lojas": [
+    {"id": "01", "nome": "Toledo",   "vendedores": [{"nome": "Alandra", "no_bi": "Alandra"}, {"nome": "Emili", "no_bi": "Emili"}, {"nome": "Júlia", "no_bi": "Julia"}]},
+    {"id": "02", "nome": "Umuarama", "vendedores": [{"nome": "Sabrina", "no_bi": "Sabrina"}, {"nome": "Luara", "no_bi": "Luara"}]},
+    {"id": "03", "nome": "Foz",      "vendedores": [{"nome": "Jessica", "no_bi": "Jessica"}, {"nome": "Ana", "no_bi": "Ana"}, {"nome": "Larissa", "no_bi": "Larissa"}]},
+    {"id": "04", "nome": "Brasil",   "vendedores": [{"nome": "Maria Eduarda", "no_bi": "Maria Eduarda"}, {"nome": "Roseli", "no_bi": "Roseli"}, {"nome": "Monica", "no_bi": "Monica"}]},
+    {"id": "05", "nome": "Foz",      "vendedores": [{"nome": "Rosiane", "no_bi": "Rosiane"}, {"nome": "Brenda", "no_bi": "Brenda Ranniery"}]},
+    {"id": "06", "nome": "Foz",      "vendedores": [{"nome": "Brenda C.", "no_bi": "Brenda Caroline"}, {"nome": "Samia", "no_bi": "Samia"}]},
+    {"id": "07", "nome": "",         "vendedores": [{"nome": "Carolina", "no_bi": "Carolina"}, {"nome": "Laís", "no_bi": "Lais"}]}
+  ]
+}
