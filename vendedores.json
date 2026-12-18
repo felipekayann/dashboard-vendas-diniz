@@ -1,5 +1,5 @@
 {
-  "atualizado": "18/12/2026 às 14:17",
+  "atualizado": "18/12/2026 às 14:30",
   "mes": "2026-12",
   "lojas": [
     {
@@ -30,7 +30,7 @@
       "vendedores": [
         {
           "nome": "Sabrina",
-          "vendido": 0
+          "vendido": 34810
         },
         {
           "nome": "Luara",
@@ -75,6 +75,10 @@
         {
           "nome": "Monica",
           "vendido": 16849
+        },
+        {
+          "nome": "Amanda",
+          "vendido": 25550
         }
       ]
     },
@@ -127,39 +131,14 @@
       ]
     }
   ],
-  "sem_loja": [
-    {
-      "nome_bi": "KESHELY SABRINA MARTINS DA SILVA",
-      "vendido": 34810
-    },
-    {
-      "nome_bi": "AMANDA GABRIELLY GOMES SANTANA",
-      "vendido": 25550
-    },
-    {
-      "nome_bi": "VENDEDOR PADRAO",
-      "vendido": 12299.76
-    },
-    {
-      "nome_bi": "ITALO JUNIOR DA CRUZ SILVA",
-      "vendido": 7450
-    },
-    {
-      "nome_bi": "VALDELICE GONZALES DA CRUZ",
-      "vendido": 6931.9
-    },
-    {
-      "nome_bi": "MARIA VITORIA WITCEL FERREIRA",
-      "vendido": 4850
-    },
-    {
-      "nome_bi": "PADRÃO LOJA",
-      "vendido": 690
-    },
-    {
-      "nome_bi": "FERNANDA FAGUNDES DOS SANTOS",
-      "vendido": 559
-    }
+  "sem_loja": [],
+  "fora_da_tv": [
+    "FERNANDA FAGUNDES DOS SANTOS",
+    "ITALO JUNIOR DA CRUZ SILVA",
+    "MARIA VITORIA WITCEL FERREIRA",
+    "PADRÃO LOJA",
+    "VALDELICE GONZALES DA CRUZ",
+    "VENDEDOR PADRAO"
   ],
   "nomes_juntados": []
 }
