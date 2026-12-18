@@ -1,0 +1,165 @@
+{
+  "atualizado": "18/12/2026 às 14:17",
+  "mes": "2026-12",
+  "lojas": [
+    {
+      "id": "01",
+      "nome": "Toledo",
+      "meta": 190000,
+      "vendido": 154947.96,
+      "vendedores": [
+        {
+          "nome": "Alandra",
+          "vendido": 46422.3
+        },
+        {
+          "nome": "Emili",
+          "vendido": 53148
+        },
+        {
+          "nome": "Júlia",
+          "vendido": 44671
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "nome": "Umuarama",
+      "meta": 140000,
+      "vendido": 69483.4,
+      "vendedores": [
+        {
+          "nome": "Sabrina",
+          "vendido": 0
+        },
+        {
+          "nome": "Luara",
+          "vendido": 33423.4
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "nome": "Foz",
+      "meta": 150000,
+      "vendido": 85922,
+      "vendedores": [
+        {
+          "nome": "Jessica",
+          "vendido": 41754
+        },
+        {
+          "nome": "Ana",
+          "vendido": 24014
+        },
+        {
+          "nome": "Larissa",
+          "vendido": 19395
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "nome": "Brasil",
+      "meta": 150000,
+      "vendido": 137705,
+      "vendedores": [
+        {
+          "nome": "Maria Eduarda",
+          "vendido": 35184
+        },
+        {
+          "nome": "Roseli",
+          "vendido": 60122
+        },
+        {
+          "nome": "Monica",
+          "vendido": 16849
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "nome": "Foz",
+      "meta": 85000,
+      "vendido": 49231,
+      "vendedores": [
+        {
+          "nome": "Rosiane",
+          "vendido": 24445
+        },
+        {
+          "nome": "Brenda",
+          "vendido": 17336
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "nome": "Foz",
+      "meta": 85000,
+      "vendido": 58550.8,
+      "vendedores": [
+        {
+          "nome": "Brenda C.",
+          "vendido": 31345.9
+        },
+        {
+          "nome": "Samia",
+          "vendido": 26804.9
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "nome": "",
+      "meta": 110000,
+      "vendido": 78831.9,
+      "vendedores": [
+        {
+          "nome": "Carolina",
+          "vendido": 45707
+        },
+        {
+          "nome": "Laís",
+          "vendido": 20909.9
+        }
+      ]
+    }
+  ],
+  "sem_loja": [
+    {
+      "nome_bi": "KESHELY SABRINA MARTINS DA SILVA",
+      "vendido": 34810
+    },
+    {
+      "nome_bi": "AMANDA GABRIELLY GOMES SANTANA",
+      "vendido": 25550
+    },
+    {
+      "nome_bi": "VENDEDOR PADRAO",
+      "vendido": 12299.76
+    },
+    {
+      "nome_bi": "ITALO JUNIOR DA CRUZ SILVA",
+      "vendido": 7450
+    },
+    {
+      "nome_bi": "VALDELICE GONZALES DA CRUZ",
+      "vendido": 6931.9
+    },
+    {
+      "nome_bi": "MARIA VITORIA WITCEL FERREIRA",
+      "vendido": 4850
+    },
+    {
+      "nome_bi": "PADRÃO LOJA",
+      "vendido": 690
+    },
+    {
+      "nome_bi": "FERNANDA FAGUNDES DOS SANTOS",
+      "vendido": 559
+    }
+  ],
+  "nomes_juntados": []
+}
