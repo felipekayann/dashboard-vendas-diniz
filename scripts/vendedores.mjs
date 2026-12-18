@@ -133,13 +133,35 @@ function ligar(nomeBI, equipe) {
  * no estado padrão (mês todo); lojasMes: {"Loja 01": {total}} desse mesmo estado;
  * metas: {"Loja 01": 190000}; carimbo: "18/12/2026 às 13:14".
  */
-export function gravarVendedores({ respostas, totalMes, lojasMes, metas, carimbo, mesISO }) {
+/**
+ * Lê os textos do gráfico na ordem em que aparecem: primeiro os nomes (eixo),
+ * depois a escala (0K, 25K...), depois os valores de cada barra, na mesma ordem.
+ */
+function daTela(textos) {
+  if (!Array.isArray(textos) || !textos.length) return null;
+  let i = textos.findIndex(t => /^total vendido$/i.test(t));
+  const resto = textos.slice(i + 1);
+  const ehEscala = t => /^-?\d+([.,]\d+)?\s*[KMB]?$/i.test(t) && !/^[\d,]+\.\d{2}$/.test(t);
+  const ehValor = t => /^-?[\d,]+\.\d{2}$/.test(t);
+  const fimNomes = resto.findIndex(t => ehEscala(t) || ehValor(t));
+  if (fimNomes < 2) return null;
+  const nomes = resto.slice(0, fimNomes);
+  const valores = resto.slice(fimNomes).filter(ehValor).map(t => parseFloat(t.replace(/,/g, '')));
+  if (nomes.length !== valores.length) {
+    log(`na tela: ${nomes.length} nomes e ${valores.length} valores, não dá para casar`);
+    return null;
+  }
+  return { origem: 'gráfico na tela', valores: new Map(nomes.map((n, k) => [n, valores[k]])) };
+}
+
+export function gravarVendedores({ respostas, textos, totalMes, lojasMes, metas, carimbo, mesISO }) {
   try {
     const cfg = JSON.parse(fs.readFileSync(ARQ_EQUIPES, 'utf8'));
     const equipe = cfg.lojas.flatMap(l => l.vendedores.map(v => ({ ...v, loja: l.id, chave: semAcento(v.no_bi || v.nome) })));
     const conhecidos = [...new Set(equipe.map(v => v.chave.split(' ')[0]))];
 
-    const cands = candidatos(respostas, conhecidos);
+    const tela = daTela(textos);
+    const cands = [...(tela ? [tela] : []), ...candidatos(respostas, conhecidos)];
     log(`${respostas.length} respostas do BI guardadas, ${cands.length} listas com nomes de vendedores`);
 
     // A lista certa é a do total vendido: a soma dela bate com o total do mês.

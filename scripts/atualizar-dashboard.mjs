@@ -340,9 +340,10 @@ async function main() {
 
     // --- Ranking dos vendedores (mês até agora). Nunca derruba a atualização. ---
     await page.waitForTimeout(3_000);
-    await textosDoGrafico(page);
+    const textosGrafico = await textosDoGrafico(page);
     gravarVendedores({
       respostas: respostasBI,
+      textos: textosGrafico,
       totalMes: somaT(padrao),
       lojasMes: padrao,
       metas: lerMetas(html),
