@@ -9,6 +9,12 @@ on:
   # dashboard atualiza duas vezes por hora e estoura o limite de publicacoes.
   # Permite rodar na mão pelo botão "Run workflow" na aba Actions.
   workflow_dispatch:
+  # 18/12/2026: Kayann pediu atualizar de meia em meia hora. O Worker continua
+  # disparando perto dos :13 e o GitHub dispara a rodada extra aos :43.
+  # Se a rodada dos :43 falhar muito, passar os dois horários para o Worker
+  # (cron "13,43 * * * *") e apagar este schedule.
+  schedule:
+    - cron: "43 * * * *"
 
 # Necessário para o GITHUB_TOKEN conseguir commitar de volta no repositório.
 permissions:
