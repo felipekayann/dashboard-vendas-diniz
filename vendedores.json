@@ -1,5 +1,5 @@
 {
-  "atualizado": "19/12/2026 às 08:14",
+  "atualizado": "19/12/2026 às 09:14",
   "mes": "2026-12",
   "lojas": [
     {
@@ -26,11 +26,11 @@
       "id": "02",
       "nome": "Umuarama",
       "meta": 140000,
-      "vendido": 69483.4,
+      "vendido": 72983.4,
       "vendedores": [
         {
           "nome": "Sabrina",
-          "vendido": 34810
+          "vendido": 38310
         },
         {
           "nome": "Luara",
