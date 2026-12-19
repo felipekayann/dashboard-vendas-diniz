@@ -1,16 +1,16 @@
 {
-  "atualizado": "19/12/2026 às 16:14",
+  "atualizado": "19/12/2026 às 19:33",
   "mes": "2026-12",
   "lojas": [
     {
       "id": "01",
       "nome": "Toledo",
       "meta": 190000,
-      "vendido": 169681.96,
+      "vendido": 172974.96,
       "vendedores": [
         {
           "nome": "Alandra",
-          "vendido": 51013.3
+          "vendido": 52306.3
         },
         {
           "nome": "Emili",
@@ -18,7 +18,7 @@
         },
         {
           "nome": "Júlia",
-          "vendido": 49725
+          "vendido": 51725
         }
       ]
     },
@@ -118,7 +118,7 @@
       "id": "07",
       "nome": "",
       "meta": 110000,
-      "vendido": 83716.9,
+      "vendido": 84096.9,
       "vendedores": [
         {
           "nome": "Carolina",
@@ -126,7 +126,7 @@
         },
         {
           "nome": "Laís",
-          "vendido": 24094.9
+          "vendido": 24474.9
         }
       ]
     }
