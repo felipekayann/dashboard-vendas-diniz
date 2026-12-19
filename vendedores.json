@@ -1,5 +1,5 @@
 {
-  "atualizado": "19/12/2026 às 12:14",
+  "atualizado": "19/12/2026 às 13:14",
   "mes": "2026-12",
   "lojas": [
     {
@@ -26,7 +26,7 @@
       "id": "02",
       "nome": "Umuarama",
       "meta": 140000,
-      "vendido": 75463.4,
+      "vendido": 76203.4,
       "vendedores": [
         {
           "nome": "Sabrina",
@@ -34,7 +34,7 @@
         },
         {
           "nome": "Luara",
-          "vendido": 35903.4
+          "vendido": 36643.4
         }
       ]
     },
@@ -42,7 +42,7 @@
       "id": "03",
       "nome": "Foz",
       "meta": 150000,
-      "vendido": 92691,
+      "vendido": 94081,
       "vendedores": [
         {
           "nome": "Jessica",
@@ -50,7 +50,7 @@
         },
         {
           "nome": "Ana",
-          "vendido": 25693
+          "vendido": 27083
         },
         {
           "nome": "Larissa",
@@ -86,11 +86,11 @@
       "id": "05",
       "nome": "Foz",
       "meta": 85000,
-      "vendido": 51616,
+      "vendido": 53616,
       "vendedores": [
         {
           "nome": "Rosiane",
-          "vendido": 26795
+          "vendido": 28795
         },
         {
           "nome": "Brenda",
@@ -118,11 +118,11 @@
       "id": "07",
       "nome": "",
       "meta": 110000,
-      "vendido": 82016.9,
+      "vendido": 83716.9,
       "vendedores": [
         {
           "nome": "Carolina",
-          "vendido": 45707
+          "vendido": 47407
         },
         {
           "nome": "Laís",
