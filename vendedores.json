@@ -1,12 +1,12 @@
 {
-  "atualizado": "19/12/2026 às 11:38",
+  "atualizado": "19/12/2026 às 12:14",
   "mes": "2026-12",
   "lojas": [
     {
       "id": "01",
       "nome": "Toledo",
       "meta": 190000,
-      "vendido": 165990.96,
+      "vendido": 167490.96,
       "vendedores": [
         {
           "nome": "Alandra",
@@ -14,7 +14,7 @@
         },
         {
           "nome": "Emili",
-          "vendido": 56737
+          "vendido": 58237
         },
         {
           "nome": "Júlia",
@@ -26,7 +26,7 @@
       "id": "02",
       "nome": "Umuarama",
       "meta": 140000,
-      "vendido": 72983.4,
+      "vendido": 75463.4,
       "vendedores": [
         {
           "nome": "Sabrina",
@@ -34,7 +34,7 @@
         },
         {
           "nome": "Luara",
-          "vendido": 33423.4
+          "vendido": 35903.4
         }
       ]
     },
@@ -62,7 +62,7 @@
       "id": "04",
       "nome": "Brasil",
       "meta": 150000,
-      "vendido": 144224,
+      "vendido": 151224,
       "vendedores": [
         {
           "nome": "Maria Eduarda",
@@ -70,11 +70,11 @@
         },
         {
           "nome": "Roseli",
-          "vendido": 61091
+          "vendido": 63091
         },
         {
           "nome": "Monica",
-          "vendido": 16849
+          "vendido": 21849
         },
         {
           "nome": "Amanda",
@@ -86,11 +86,11 @@
       "id": "05",
       "nome": "Foz",
       "meta": 85000,
-      "vendido": 51066,
+      "vendido": 51616,
       "vendedores": [
         {
           "nome": "Rosiane",
-          "vendido": 26245
+          "vendido": 26795
         },
         {
           "nome": "Brenda",
