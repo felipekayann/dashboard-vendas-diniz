@@ -1,16 +1,16 @@
 {
-  "atualizado": "19/12/2026 às 14:13",
+  "atualizado": "19/12/2026 às 15:14",
   "mes": "2026-12",
   "lojas": [
     {
       "id": "01",
       "nome": "Toledo",
       "meta": 190000,
-      "vendido": 168250.96,
+      "vendido": 169681.96,
       "vendedores": [
         {
           "nome": "Alandra",
-          "vendido": 49582.3
+          "vendido": 51013.3
         },
         {
           "nome": "Emili",
