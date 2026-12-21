@@ -1,5 +1,5 @@
 {
-  "atualizado": "21/12/2026 às 09:34",
+  "atualizado": "21/12/2026 às 09:36",
   "dias_uteis_restantes": 8,
   "degraus_vendedor": [
     0,
@@ -37,7 +37,14 @@
           "hoje": null
         }
       ],
-      "ontem": null
+      "ontem": {
+        "dia": "19/12",
+        "maior": {
+          "nome": "Alandra",
+          "vendido": 5384
+        },
+        "subiram": []
+      }
     },
     {
       "id": "02",
@@ -60,7 +67,14 @@
           "hoje": null
         }
       ],
-      "ontem": null
+      "ontem": {
+        "dia": "19/12",
+        "maior": {
+          "nome": "Sabrina",
+          "vendido": 3500
+        },
+        "subiram": []
+      }
     },
     {
       "id": "03",
@@ -90,7 +104,14 @@
           "hoje": null
         }
       ],
-      "ontem": null
+      "ontem": {
+        "dia": "19/12",
+        "maior": {
+          "nome": "Ana",
+          "vendido": 2289
+        },
+        "subiram": []
+      }
     },
     {
       "id": "04",
@@ -127,7 +148,14 @@
           "hoje": null
         }
       ],
-      "ontem": null
+      "ontem": {
+        "dia": "19/12",
+        "maior": {
+          "nome": "Maria Eduarda",
+          "vendido": 5700
+        },
+        "subiram": []
+      }
     },
     {
       "id": "05",
@@ -150,7 +178,14 @@
           "hoje": null
         }
       ],
-      "ontem": null
+      "ontem": {
+        "dia": "19/12",
+        "maior": {
+          "nome": "Rosiane",
+          "vendido": 2550
+        },
+        "subiram": []
+      }
     },
     {
       "id": "06",
@@ -173,7 +208,14 @@
           "hoje": null
         }
       ],
-      "ontem": null
+      "ontem": {
+        "dia": "19/12",
+        "maior": {
+          "nome": "Samia",
+          "vendido": 2180
+        },
+        "subiram": []
+      }
     },
     {
       "id": "07",
@@ -196,7 +238,14 @@
           "hoje": null
         }
       ],
-      "ontem": null
+      "ontem": {
+        "dia": "19/12",
+        "maior": {
+          "nome": "Carolina",
+          "vendido": 1700
+        },
+        "subiram": []
+      }
     }
   ],
   "sem_loja": [],
