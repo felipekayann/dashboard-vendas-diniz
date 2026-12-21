@@ -226,7 +226,7 @@ function rede(mes){
     <div class="track"><div class="fill" style="width:${Math.min(x.p,MAX)/MAX*100}%"></div>
       <div class="pace" style="left:${r/MAX*100}%"></div><div class="goal" style="left:${100/MAX}%"></div>
       <div class="runner" style="left:${Math.max(3,Math.min(x.p,MAX)/MAX*100)}%">${boneco(x.n,CORES[x.l.id]||'#C4161C',i+1)}</div></div>
-    <div class="who"><b>${esc(x.n)}</b><span>Loja ${esc(x.l.id)} · ${brl(x.v)}${x.t?' · ticket '+brl(x.t):''}</span> <span class="pct">${pc(x.p)}</span></div></div>`).join('');
+    <div class="who"><b>${esc(x.n)}</b><span>Loja ${esc(x.l.id)} · ${brl(x.v)}${x.t?' · ticket '+brlc(x.t):''}</span> <span class="pct">${pc(x.p)}</span></div></div>`).join('');
 
   $('stores').innerHTML=LOJAS.map(l=>{
     const tot=l.vendido,ouro=l.meta+60000,p=l.meta?tot/l.meta:0;
@@ -261,7 +261,7 @@ function jogador(x,l,mi,pos,dias){
   }
   const barra=`<div class="xp"><div class="f" style="width:${Math.min(x.vendido/topo,1)*100}%"></div>
     ${passos.map((v,i)=>`<div class="bd${x.vendido>=v?' ok':''}" style="left:${v/topo*100}%"><span>${NIVEIS[i]}</span></div>`).join('')}</div>`;
-  const stats=`<div class="stats"><div><small>Ticket médio</small><b>${x.ticket?brl(x.ticket):'--'}</b></div><div><small>Atendimentos</small><b>${x.atendimentos??'--'}</b></div></div>`;
+  const stats=`<div class="stats"><div><small>Ticket médio</small><b>${x.ticket?brlc(x.ticket):'--'}</b></div><div><small>Atendimentos</small><b>${x.atendimentos??'--'}</b></div></div>`;
   const nivel=bateu?`<span class="nivel n${bateu}">${NIVEIS[bateu-1]} batida</span>`:`<span class="nivel">${pc(mi?x.vendido/mi:0)} da meta</span>`;
   if(pos>3)return `<div class="cart"><div class="linha1"><span class="pos">${pos}º</span><div style="min-width:0;flex:1"><div class="nome">${esc(x.nome)}</div><div class="valor">${brl(x.vendido)}</div></div>${nivel}</div>${barra}${stats}${falta}</div>`;
   return `<div class="jog p${pos}"><div class="cart"><div class="medal">${pos}º</div>
@@ -302,7 +302,7 @@ window.addEventListener('hashchange',()=>{modo();montar()});
 setInterval(carregar,2*60*1000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)carregar()});
 // se a tela for melhorada, recarrega sozinha
-const VERSAO='6';
+const VERSAO='7';
 setInterval(async()=>{try{const t=await (await fetch('ranking.html?t='+Date.now(),{cache:'no-store'})).text();const m=t.match(/const VERSAO='(\d+)'/);if(m&&m[1]!==VERSAO)location.reload()}catch(e){}},10*60*1000);
 // recarrega a página uma vez por dia, de madrugada, para pegar melhorias da tela
 setInterval(()=>{const h=new Date();if(h.getHours()===4&&h.getMinutes()<10)location.reload()},10*60*1000);
