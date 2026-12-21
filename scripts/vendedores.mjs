@@ -139,14 +139,14 @@ function ligar(nomeBI, equipe) {
  */
 function daTela(textos) {
   if (!Array.isArray(textos) || !textos.length) return null;
-  let i = textos.findIndex(t => /^total vendido$/i.test(t));
-  const resto = textos.slice(i + 1);
+  const i = textos.findIndex(t => /^total vendido$/i.test(t));
+  const resto = textos.slice(i + 1).filter(t => !/^total vendido$/i.test(t));
   const ehEscala = t => /^-?\d+([.,]\d+)?\s*[KMB]?$/i.test(t) && !/^[\d,]+\.\d{2}$/.test(t);
   const ehValor = t => /^-?[\d,]+\.\d{2}$/.test(t);
-  const fimNomes = resto.findIndex(t => ehEscala(t) || ehValor(t));
-  if (fimNomes < 1) return null;
-  const nomes = resto.slice(0, fimNomes);
-  const valores = resto.slice(fimNomes).filter(ehValor).map(t => parseFloat(t.replace(/,/g, '')));
+  // Nomes e valores saem na mesma ordem; a escala (0K, 25K...) pode vir antes ou depois dos nomes.
+  const nomes = resto.filter(t => !ehEscala(t) && !ehValor(t));
+  const valores = resto.filter(ehValor).map(t => parseFloat(t.replace(/,/g, '')));
+  if (!nomes.length) return null;
   if (nomes.length !== valores.length) {
     log(`na tela: ${nomes.length} nomes e ${valores.length} valores, não dá para casar`);
     return null;
@@ -154,10 +154,6 @@ function daTela(textos) {
   return { origem: 'gráfico na tela', valores: new Map(nomes.map((n, k) => [n, valores[k]])) };
 }
 
-/**
- * Vendas por vendedor (nome do BI -> valor) a partir dos textos do gráfico,
- * só se a soma bater com o total do Resumo no mesmo filtro. Total zero = lista vazia.
- */
 export function vendasNaTela(textos, total, rotulo) {
   if (total === 0) return new Map();
   const t = daTela(textos);
@@ -369,6 +365,8 @@ export async function atendimentosNaTela(page, totalAtend, rotulo) {
         const linhas = [...c.querySelectorAll('tr')].map(tr => [...tr.querySelectorAll('td,th')].map(td => (td.innerText || '').trim())).filter(r => r.some(Boolean));
         const rolaveis = [...c.querySelectorAll('*')].filter(e => e.scrollHeight > e.clientHeight + 5);
         let fim = true;
+        if (p === 1) { c.scrollIntoView({ block: 'end' }); fim = false; }
+        if (p === 2) { c.scrollIntoView({ block: 'start' }); fim = false; }
         for (const e of rolaveis) {
           if (p === 0) e.scrollTop = 0;
           else if (e.scrollTop + e.clientHeight < e.scrollHeight - 2) { e.scrollTop += Math.max(40, e.clientHeight * 0.7); fim = false; }
