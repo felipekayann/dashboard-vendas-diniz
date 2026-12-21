@@ -1,5 +1,5 @@
 {
-  "atualizado": "21/12/2026 às 15:14",
+  "atualizado": "21/12/2026 às 16:14",
   "dias_uteis_restantes": 8,
   "degraus_vendedor": [
     0,
@@ -13,7 +13,7 @@
       "id": "01",
       "nome": "Toledo",
       "meta": 190000,
-      "vendido": 177186.96,
+      "vendido": 182621.96,
       "vendedores": [
         {
           "nome": "Alandra",
@@ -24,17 +24,17 @@
         },
         {
           "nome": "Emili",
-          "vendido": 59237,
-          "atendimentos": 43,
-          "ticket": 1377.6,
-          "hoje": 1000
+          "vendido": 61837,
+          "atendimentos": 44,
+          "ticket": 1405.39,
+          "hoje": 3600
         },
         {
           "nome": "Júlia",
-          "vendido": 54337,
-          "atendimentos": 43,
-          "ticket": 1263.65,
-          "hoje": 2612
+          "vendido": 57172,
+          "atendimentos": 45,
+          "ticket": 1270.49,
+          "hoje": 5447
         }
       ],
       "ontem": {
@@ -161,14 +161,14 @@
       "id": "04",
       "nome": "Brasil",
       "meta": 150000,
-      "vendido": 156324,
+      "vendido": 156874,
       "vendedores": [
         {
           "nome": "Maria Eduarda",
-          "vendido": 41884,
-          "atendimentos": 26,
-          "ticket": 1610.92,
-          "hoje": 0
+          "vendido": 42434,
+          "atendimentos": 27,
+          "ticket": 1571.63,
+          "hoje": 550
         },
         {
           "nome": "Roseli",
@@ -303,7 +303,7 @@
       "id": "07",
       "nome": "",
       "meta": 110000,
-      "vendido": 89171.9,
+      "vendido": 90101.9,
       "vendedores": [
         {
           "nome": "Carolina",
@@ -314,10 +314,10 @@
         },
         {
           "nome": "Laís",
-          "vendido": 28929.9,
-          "atendimentos": 29,
-          "ticket": 997.58,
-          "hoje": 2855
+          "vendido": 29859.9,
+          "atendimentos": 30,
+          "ticket": 995.33,
+          "hoje": 3785
         }
       ],
       "ontem": {
