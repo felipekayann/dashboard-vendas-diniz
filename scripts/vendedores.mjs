@@ -144,7 +144,7 @@ function daTela(textos) {
   const ehEscala = t => /^-?\d+([.,]\d+)?\s*[KMB]?$/i.test(t) && !/^[\d,]+\.\d{2}$/.test(t);
   const ehValor = t => /^-?[\d,]+\.\d{2}$/.test(t);
   const fimNomes = resto.findIndex(t => ehEscala(t) || ehValor(t));
-  if (fimNomes < 2) return null;
+  if (fimNomes < 1) return null;
   const nomes = resto.slice(0, fimNomes);
   const valores = resto.slice(fimNomes).filter(ehValor).map(t => parseFloat(t.replace(/,/g, '')));
   if (nomes.length !== valores.length) {
@@ -154,7 +154,24 @@ function daTela(textos) {
   return { origem: 'gráfico na tela', valores: new Map(nomes.map((n, k) => [n, valores[k]])) };
 }
 
-export function gravarVendedores({ respostas, textos, totalMes, lojasMes, metas, carimbo, mesISO }) {
+/**
+ * Vendas por vendedor (nome do BI -> valor) a partir dos textos do gráfico,
+ * só se a soma bater com o total do Resumo no mesmo filtro. Total zero = lista vazia.
+ */
+export function vendasNaTela(textos, total, rotulo) {
+  if (total === 0) return new Map();
+  const t = daTela(textos);
+  if (!t) { log(`${rotulo}: gráfico por vendedor não lido`); return null; }
+  const soma = [...t.valores.values()].reduce((a, b) => a + b, 0);
+  if (Math.abs(soma - total) > Math.max(1, total * 0.01)) {
+    log(`${rotulo}: soma do gráfico ${soma.toFixed(2)} não bate com o total ${total.toFixed(2)}; ignorado`);
+    return null;
+  }
+  log(`${rotulo}: ${t.valores.size} vendedores, soma ${soma.toFixed(2)}`);
+  return t.valores;
+}
+
+export function gravarVendedores({ respostas, textos, totalMes, lojasMes, metas, carimbo, mesISO, atendMes, hoje, ontem, diasRestantes }) {
   try {
     const cfg = JSON.parse(fs.readFileSync(ARQ_EQUIPES, 'utf8'));
     const equipe = cfg.lojas.flatMap(l => l.vendedores.map(v => ({ ...v, loja: l.id, chave: semAcento(v.no_bi || v.nome) })));
@@ -203,8 +220,46 @@ export function gravarVendedores({ respostas, textos, totalMes, lojasMes, metas,
       vendidoPor.set(v, (vendidoPor.get(v) || 0) + valor);
     }
 
+    // Soma um mapa "nome do BI -> número" em cada vendedor do equipes.json.
+    const porVendedor = mapa => {
+      if (!mapa) return null;
+      const out = new Map();
+      for (const [nomeBI, valor] of mapa) {
+        const v = ligar(nomeBI, equipe);
+        if (v) out.set(v, (out.get(v) || 0) + valor);
+      }
+      return out;
+    };
+    const atendPor = porVendedor(atendMes);
+    const hojePor = porVendedor(hoje);
+    const ontemPor = porVendedor(ontem && ontem.valores);
+    const r2 = x => Math.round(x * 100) / 100;
+    const ordem = arr => {
+      const o = [...arr].sort((a, b) => b.v - a.v);
+      return new Map(o.map((x, i) => [x.e, i + 1]));
+    };
+
+    // Destaque de ontem por loja: quem mais vendeu e quem subiu no ranking da loja.
+    const destaque = l => {
+      if (!ontemPor) return null;
+      const eq = equipe.filter(x => x.loja === l.id);
+      const lista = eq.map(e => ({ e, ontem: ontemPor.get(e) || 0 }));
+      const melhor = [...lista].sort((a, b) => b.ontem - a.ontem)[0];
+      const out = { dia: ontem.dia, maior: melhor && melhor.ontem > 0 ? { nome: melhor.e.nome, vendido: r2(melhor.ontem) } : null, subiram: [] };
+      if (ontem.mesmoMes && hojePor) {
+        const ateOntem = eq.map(e => ({ e, v: (vendidoPor.get(e) || 0) - (hojePor.get(e) || 0) }));
+        const antes = ateOntem.map(x => ({ e: x.e, v: x.v - (ontemPor.get(x.e) || 0) }));
+        const pd = ordem(antes), pa = ordem(ateOntem);
+        out.subiram = eq.filter(e => pa.get(e) < pd.get(e)).map(e => ({ nome: e.nome, de: pd.get(e), para: pa.get(e) }))
+          .sort((a, b) => (b.de - b.para) - (a.de - a.para));
+      }
+      return out;
+    };
+
     const saida = {
       atualizado: carimbo,
+      dias_uteis_restantes: diasRestantes ?? null,
+      degraus_vendedor: [0, 10000, 20000, 30000],
       mes: mesISO,
       lojas: cfg.lojas.map(l => ({
         id: l.id,
@@ -213,8 +268,17 @@ export function gravarVendedores({ respostas, textos, totalMes, lojasMes, metas,
         vendido: Math.round(((lojasMes[`Loja ${l.id}`] || {}).total || 0) * 100) / 100,
         vendedores: l.vendedores.map(v => {
           const e = equipe.find(x => x.loja === l.id && x.nome === v.nome);
-          return { nome: v.nome, vendido: Math.round((vendidoPor.get(e) || 0) * 100) / 100 };
+          const vendido = r2(vendidoPor.get(e) || 0);
+          const atend = atendPor ? Math.round(atendPor.get(e) || 0) : null;
+          return {
+            nome: v.nome,
+            vendido,
+            atendimentos: atend,
+            ticket: atend ? r2(vendido / atend) : null,
+            hoje: hojePor ? r2(hojePor.get(e) || 0) : null,
+          };
         }),
+        ontem: destaque(l),
       })),
       sem_loja: semLoja.sort((a, b) => b.vendido - a.vendido),
       fora_da_tv: foraDaTv,
@@ -276,44 +340,47 @@ export function lerMetas(html) {
   return out;
 }
 
+
 /**
- * Diagnóstico (21/12/2026): rola o painel inteiro e registra no log o título
- * e os primeiros textos de cada gráfico/tabela, para achar ticket médio e
- * clientes atendidos por vendedor. Só lê; nunca derruba a atualização.
+ * Lê a tabela "Ticket médio por vendedor" (Vendedor | Atendimentos | Ticket médio)
+ * e devolve nome do BI -> atendimentos. Confere com a soma de atendimentos do Resumo.
  */
-export async function mapearPainel(page) {
+export async function atendimentosNaTela(page, totalAtend, rotulo) {
   try {
-    const altura = await page.evaluate(() => document.body.scrollHeight);
-    for (let y = 0; y <= altura + 1000; y += 700) {
-      await page.evaluate(v => {
-        window.scrollTo(0, v);
-        for (const e of document.querySelectorAll('*')) {
-          if (e.scrollHeight > e.clientHeight + 50 && /auto|scroll/.test(getComputedStyle(e).overflowY)) e.scrollTop = v;
-        }
-      }, y);
-      await page.waitForTimeout(2_500);
-    }
-    await page.waitForTimeout(4_000);
-    const itens = await page.evaluate(() => {
-      const out = [];
-      const vistos = new Set();
-      const cands = [...document.querySelectorAll('[class*="dashboard-item"],[class*="dx-dashboard"],[class*="item-container"]')];
-      for (const c of cands) {
-        const t = (c.innerText || '').trim();
-        const svgT = [...c.querySelectorAll('svg text')].map(x => x.textContent.trim()).filter(Boolean);
-        const chave = (t.slice(0, 120) + '|' + svgT.slice(0, 5).join(','));
-        if (vistos.has(chave) || (!t && !svgT.length)) continue;
-        vistos.add(chave);
-        out.push({ cls: String(c.className).slice(0, 80), texto: t.slice(0, 600).replace(/\s+/g, ' '), svg: svgT.slice(0, 40).join(' | ') });
-        if (out.length > 60) break;
-      }
-      return { out, corpo: (document.body.innerText || '').replace(/\s+/g, ' ').slice(0, 6000) };
+    await page.evaluate(() => {
+      const alvo = [...document.querySelectorAll('div')].find(e => e.childElementCount < 6 && /dio por vendedor/i.test(e.textContent || '') && (e.textContent || '').length < 60);
+      if (alvo) alvo.scrollIntoView({ block: 'center' });
     });
-    console.log('[mapa] corpo da página: ' + itens.corpo);
-    for (const it of itens.out) console.log(`[mapa] (${it.cls}) ${it.texto} || svg: ${it.svg}`);
-    await page.evaluate(() => { window.scrollTo(0, 0); for (const e of document.querySelectorAll('*')) if (e.scrollTop) e.scrollTop = 0; }).catch(() => {});
-    await page.waitForTimeout(3_000);
+    await page.waitForTimeout(5_000);
+    const linhas = await page.evaluate(() => {
+      const caixas = [...document.querySelectorAll('.dx-dashboard-item-container, [class*="item-container"]')]
+        .filter(e => /dio por vendedor/i.test(e.innerText || '') && /Atendimentos/.test(e.innerText || ''));
+      caixas.sort((a, b) => a.innerText.length - b.innerText.length);
+      const c = caixas[0];
+      if (!c) return null;
+      return [...c.querySelectorAll('tr')].map(tr => [...tr.querySelectorAll('td,th')].map(td => (td.innerText || '').trim())).filter(r => r.some(Boolean));
+    });
+    if (!linhas) { log(`${rotulo}: tabela de ticket médio não encontrada`); return null; }
+    const mapa = new Map();
+    for (const r of linhas) {
+      const cel = r.filter(Boolean);
+      if (cel.length < 3) continue;
+      const [nome, at, tk] = cel.slice(-3);
+      if (!/^\d+$/.test(at) || !/^[\d,]+\.\d{2}$/.test(tk) || /^(Sum|Avg|Vendedor)\b/i.test(nome)) continue;
+      mapa.set(nome, (mapa.get(nome) || 0) + parseInt(at, 10));
+    }
+    const soma = [...mapa.values()].reduce((a, b) => a + b, 0);
+    if (soma !== totalAtend) {
+      log(`${rotulo}: atendimentos da tabela somam ${soma}, o Resumo diz ${totalAtend}; ignorado`);
+      return null;
+    }
+    log(`${rotulo}: atendimentos de ${mapa.size} vendedores, soma ${soma}`);
+    return mapa;
   } catch (e) {
-    console.log('[mapa] falhou:', e.message);
+    log(`${rotulo}: leitura dos atendimentos falhou:`, e.message);
+    return null;
+  } finally {
+    await page.evaluate(() => { window.scrollTo(0, 0); for (const e of document.querySelectorAll('*')) if (e.scrollTop) e.scrollTop = 0; }).catch(() => {});
+    await page.waitForTimeout(1_500);
   }
 }

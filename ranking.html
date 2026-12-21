@@ -21,7 +21,7 @@ h1{margin:0;font-size:clamp(22px,2.3vw,48px);line-height:1.05;font-weight:800;fl
 .upd b{font-size:1.5em;display:block;line-height:1.1}
 .aviso{background:var(--gold);color:#3a2300;font-weight:700;padding:.3em .7em;border-radius:99px;font-size:clamp(12px,.85vw,17px);white-space:nowrap}
 .aviso[hidden]{display:none}
-main{flex:1;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:1.6vw;padding:1.6vw max(2vw,16px)}
+main{flex:1;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:1.6vw;padding:1.6vw max(2vw,16px)}
 section{background:var(--panel);border-radius:14px;padding:1.2vw 1.4vw;display:flex;flex-direction:column}
 h2{margin:0 0 .8vh;font-size:clamp(17px,1.45vw,30px);font-weight:800;line-height:1.1;display:flex;justify-content:space-between;gap:1em;flex-wrap:wrap;align-items:baseline}
 h2 small{font-weight:500;font-size:.6em;color:var(--soft)}
@@ -52,41 +52,66 @@ h2 small{font-weight:500;font-size:.6em;color:var(--soft)}
 .bar .t.g{background:var(--gold);opacity:1;width:3px}
 .st .pct{text-align:right}
 .lvl{display:block;font-size:.7em;font-weight:700;color:var(--red)}
-#storebox{grid-column:1/-1}
-#crew{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.2vw}
-#storebox{order:-1}
-#crew{display:flex;flex-direction:column;gap:1vh}
-.podio{display:grid;align-items:end;gap:1.4vw;width:100%;max-width:1100px;margin:0 auto}
-.deg{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
-.deg svg{height:clamp(70px,13vh,180px);display:block}
-.deg.p1 svg{height:clamp(84px,16vh,220px)}
-.deg b{font-size:1.25em;line-height:1.1;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.deg .pct{font-size:1.9em;line-height:1.05}
-.deg .v{color:var(--soft);font-size:.85em}
-.base{width:100%;margin-top:.6vh;border-radius:10px 10px 0 0;display:flex;align-items:flex-start;justify-content:center;padding-top:.6vh;font-weight:800;font-size:2.2em;color:#fff;background:var(--red)}
-.p1 .base{height:clamp(70px,13vh,190px);background:linear-gradient(#FDB913,#d99a00);color:#3a2300}
-.p2 .base{height:clamp(50px,9vh,135px);background:linear-gradient(#d8dbe0,#9ea3ab);color:#2a2a2a}
-.p3 .base{height:clamp(36px,6vh,95px);background:linear-gradient(#F58220,#c45f0a)}
-.resto{display:flex;flex-wrap:wrap;gap:.6vw;justify-content:center}
-.resto div{background:var(--bg);border-radius:10px;padding:.5em .9em;display:flex;gap:.6em;align-items:baseline}
-.resto span{color:var(--soft);font-size:.85em}
-#storebox h2{font-size:clamp(20px,1.9vw,38px)}
-.card{background:var(--bg);border-radius:12px;padding:1vw 1.2vw;font-size:1.2em;display:grid;grid-template-columns:auto minmax(0,1fr);gap:.8vw;align-items:center;position:relative}
-.card svg{height:clamp(80px,15vh,200px);display:block}
-.card .n{position:absolute;top:.4vw;left:.6vw;font-weight:800;font-size:1.2em}
-.card b{display:block;font-size:1.1em;line-height:1.1}
-.card .v{color:var(--soft)}
-.card .pct{font-size:2em;display:block;line-height:1.1}
-.card .mini{height:8px;border-radius:9px;background:var(--track);margin-top:.4em;position:relative;overflow:hidden}
-.card .mini i{position:absolute;inset:0 auto 0 0;background:var(--red)}
-.dots{display:flex;gap:.4em}
-.dots i{width:.7em;height:.7em;border-radius:50%;background:var(--line)}
-.dots i.on{background:var(--red)}
 #race .vazio{grid-row:1/-1;grid-column:1/-1}
 .vazio{flex:1;display:flex;align-items:center;justify-content:center;color:var(--soft);font-size:1.3em;text-align:center}
 footer{padding:0 max(2vw,16px) 1.2vh;color:var(--soft);font-size:.8em}
+
+/* ---------- placar da loja (#loja-XX) ---------- */
+body.modo-loja{background:radial-gradient(120% 90% at 50% 0%,#5a1416 0%,#22090a 55%,#140506 100%);color:#fff7ee}
+body.modo-loja header{background:linear-gradient(90deg,#C4161C,#8f0f14);box-shadow:0 .4vh 0 #FDB913}
+main[hidden]{display:none!important}
+#loja{flex:1;display:flex;flex-direction:column;gap:1.4vh;padding:1.6vh max(2vw,16px) 1vh;font-size:clamp(15px,1.15vw,26px)}
+#arena{flex:1;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1.25fr);gap:1.6vw;align-items:end;min-height:0}
+#arena.sem-resto{grid-template-columns:minmax(0,1fr)}
+.podio{display:grid;align-items:end;gap:1.4vw;height:100%}
+.jog{display:flex;flex-direction:column;align-items:stretch;min-width:0;height:100%;justify-content:flex-end}
+.cart{position:relative;background:linear-gradient(#3a1517,#2a0e10);border:3px solid #6e2a2c;border-radius:18px 18px 6px 6px;padding:1.2vh 1vw 1vh;display:flex;flex-direction:column;gap:.7vh;text-align:center;box-shadow:0 .6vh 0 rgba(0,0,0,.35)}
+.p1 .cart{border-color:#FDB913;box-shadow:0 0 2.2vw rgba(253,185,19,.35),0 .6vh 0 rgba(0,0,0,.35)}
+.p2 .cart{border-color:#c9ccd1}
+.p3 .cart{border-color:#F58220}
+.medal{position:absolute;top:-2.6vh;left:50%;transform:translateX(-50%);width:clamp(44px,4.6vw,96px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:1.9em;color:#2a1600;background:radial-gradient(circle at 35% 30%,#fff3c4,#FDB913 55%,#b87f00);border:3px solid #fff;box-shadow:0 .4vh 0 rgba(0,0,0,.4)}
+.p2 .medal{background:radial-gradient(circle at 35% 30%,#ffffff,#c9ccd1 55%,#8d929a);color:#1d1d1d}
+.p3 .medal{background:radial-gradient(circle at 35% 30%,#ffd9b0,#F58220 55%,#a84d06);color:#2a1000}
+.fig{display:flex;justify-content:center;margin-top:2.2vh}
+.fig svg{height:clamp(70px,12vh,190px)}
+.p1 .fig svg{height:clamp(84px,15vh,230px)}
+.nome{font-weight:800;font-size:1.55em;line-height:1.05;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p1 .nome{font-size:1.85em}
+.valor{font-weight:800;font-size:2.1em;line-height:1;color:#FDB913}
+.p1 .valor{font-size:2.6em}
+.nivel{display:inline-block;margin:0 auto;font-weight:800;font-size:.8em;letter-spacing:.06em;text-transform:uppercase;padding:.2em .7em;border-radius:99px;background:#5b2224;color:#E4D2BC}
+.nivel.n1{background:#fff;color:#8f0f14}.nivel.n2{background:#F58220;color:#2a1000}.nivel.n3{background:#C4161C;color:#fff}.nivel.n4{background:#FDB913;color:#2a1600}
+.xp{position:relative;height:clamp(16px,2.4vh,34px);background:#4a1c1e;border-radius:99px;margin:1.6vh .2vw 2.6vh;border:2px solid #000}
+.xp .f{position:absolute;inset:0 auto 0 0;border-radius:99px;background:linear-gradient(90deg,#F58220,#FDB913);transition:width 1.6s ease}
+.xp .bd{position:absolute;top:-1.3vh;bottom:-.3vh;width:3px;background:#fff;opacity:.85}
+.xp .bd span{position:absolute;top:calc(100% + .5vh);left:50%;transform:translateX(-50%);font-size:.62em;font-weight:700;color:#E4D2BC;white-space:nowrap}
+.xp .bd.ok{background:#FDB913;opacity:1}
+.xp .bd.ok span{color:#FDB913}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:.5vw}
+.stats div{background:rgba(0,0,0,.28);border-radius:10px;padding:.45vh .4vw;line-height:1.1}
+.stats small{display:block;font-size:.68em;color:#E4D2BC;text-transform:uppercase;letter-spacing:.04em}
+.stats b{font-size:1.25em}
+.falta{background:#FDB913;color:#2a1600;border-radius:10px;padding:.55vh .5vw;font-weight:800;line-height:1.15;font-size:1.02em}
+.falta.ok{background:#2f7d32;color:#fff}
+.degrau{margin-top:.8vh;border-radius:10px 10px 0 0;display:flex;align-items:flex-start;justify-content:center;font-weight:800;font-size:2.3em;padding-top:.3vh}
+.p1 .degrau{height:clamp(40px,8vh,130px);background:linear-gradient(#FDB913,#c48b00);color:#2a1600}
+.p2 .degrau{height:clamp(28px,5vh,90px);background:linear-gradient(#e3e5e8,#9ea3ab);color:#1d1d1d}
+.p3 .degrau{height:clamp(18px,3vh,60px);background:linear-gradient(#F58220,#b55607);color:#fff;font-size:1.8em}
+#resto{display:flex;flex-direction:column;gap:1vh;align-self:end}
+#resto .cart{text-align:left;border-radius:14px}
+#resto .linha1{display:flex;align-items:center;gap:.8vw}
+#resto .pos{font-weight:800;font-size:2em;color:#E4D2BC}
+#resto .nome{font-size:1.35em}
+#resto .valor{font-size:1.6em}
+#placar{display:flex;gap:1.2vw;align-items:stretch;flex-wrap:wrap}
+#placar .tit{background:#FDB913;color:#2a1600;font-weight:800;border-radius:12px;padding:.8vh 1vw;display:flex;align-items:center;font-size:1.15em;text-transform:uppercase;letter-spacing:.04em}
+#placar .it{flex:1;background:rgba(0,0,0,.35);border:2px solid #6e2a2c;border-radius:12px;padding:.8vh 1vw;font-size:1.25em;display:flex;align-items:center;gap:.6em}
+#placar .it b{color:#FDB913}
+#placar .up{color:#7ee081;font-weight:800}
+body.modo-loja footer{color:#c9a99a}
+@media(max-width:900px){#arena{grid-template-columns:minmax(0,1fr)}.podio{gap:2vw}#loja{font-size:13px}.stats{grid-template-columns:1fr}}
 @media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}#race{grid-auto-flow:row;grid-template-columns:minmax(0,1fr);grid-template-rows:none}.lane{grid-template-columns:2em minmax(0,1fr) 8.5em}body{font-size:15px}}
-@media(prefers-reduced-motion:reduce){.fill,.runner,.bar .f{transition:none}}
+@media(prefers-reduced-motion:reduce){.fill,.runner,.bar .f,.xp .f{transition:none}}
 </style>
 </head>
 <body>
@@ -94,13 +119,9 @@ footer{padding:0 max(2vw,16px) 1.2vh;color:var(--soft);font-size:.8em}
   <div class="logo">Óticas Diniz<span>corrida de vendas</span></div>
   <h1 id="title">Quem está mais perto da meta</h1>
   <span class="aviso" id="aviso" hidden></span>
-  <div class="upd">Atualizado em<b id="upd">--:--</b><span>atualiza sozinho de hora em hora</span></div>
+  <div class="upd">Atualizado em<b id="upd">--:--</b><span>atualiza sozinho de meia em meia hora</span></div>
 </header>
-<main>
-  <section id="storebox">
-    <h2><span id="storeTitle">Ranking da loja</span><span class="dots" id="dots"></span></h2>
-    <div id="crew"></div>
-  </section>
+<main id="rede">
   <section>
     <h2>Ranking da rede <small>todos por % da meta individual</small></h2>
     <div id="race"><div class="vazio">Carregando os números do Faturômetro…</div></div>
@@ -111,7 +132,11 @@ footer{padding:0 max(2vw,16px) 1.2vh;color:var(--soft);font-size:.8em}
     <div id="stores"></div>
   </section>
 </main>
-<footer>Vendas do mês até agora no Dataweb, sem descontar devoluções. A meta de cada vendedor é a meta da loja dividida pela equipe.</footer>
+<main id="loja" hidden>
+  <div id="arena"><div class="vazio">Carregando os números do Faturômetro…</div></div>
+  <div id="placar"></div>
+</main>
+<footer id="rodape">Vendas do mês até agora no Dataweb, sem descontar devoluções. A meta de cada vendedor é a meta da loja dividida pela equipe.</footer>
 <script>
 {
 const CORES={'01':'#C4161C','02':'#F58220','03':'#8a1015','04':'#b86a1a','05':'#d94a3a','06':'#7a4a2a','07':'#e06a00'};
@@ -152,8 +177,18 @@ function boneco(nome,cor,rank){
   ${coroa}${med}</svg>`;
 }
 
-const fixa=(location.hash.match(/^#loja-(\d{2})$/)||[])[1];
-let LOJAS=[],idx=0,dados=null;
+let fixa=null,LOJAS=[],dados=null;
+const NIVEIS=['Meta','Super','Mega','Ouro'];
+const brlc=v=>'R$ '+Math.round(v).toLocaleString('pt-BR');
+
+function modo(){
+  fixa=(location.hash.match(/^#loja-(\d{2})$/)||[])[1]||null;
+  document.body.classList.toggle('modo-loja',!!fixa);
+  $('rede').hidden=!!fixa;$('loja').hidden=!fixa;
+  $('rodape').textContent=fixa
+    ?'Vendas do mês no Dataweb, sem descontar devoluções. Meta de cada um = meta da loja dividida pela equipe; super, mega e ouro sobem de R$ 10 mil em R$ 10 mil. Atendimentos = vendas feitas.'
+    :'Vendas do mês até agora no Dataweb, sem descontar devoluções. A meta de cada vendedor é a meta da loja dividida pela equipe.';
+}
 
 async function carregar(){
   try{
@@ -161,25 +196,29 @@ async function carregar(){
     if(!r.ok)throw new Error(r.status);
     dados=await r.json();
     LOJAS=dados.lojas.filter(l=>l.vendedores.length);
-    if(!LOJAS[idx]||(fixa&&LOJAS[idx].id!==fixa))idx=Math.max(0,LOJAS.findIndex(l=>l.id===fixa));
     $('aviso').hidden=true;
     montar();
   }catch(e){
     $('aviso').textContent='Sem conexão, mostrando a última leitura';
     $('aviso').hidden=!dados;
-    if(!dados)$('race').innerHTML='<div class="vazio">Os números ainda não chegaram. A tela tenta de novo sozinha.</div>';
+    if(!dados){const v='<div class="vazio">Os números ainda não chegaram. A tela tenta de novo sozinha.</div>';$('race').innerHTML=v;$('arena').innerHTML=v;}
   }
 }
 
 function montar(){
-  const agora=new Date(),r=ritmo(agora);
+  if(!dados)return;
+  const agora=new Date();
   const [ano,mes]=(dados.mes||'').split('-').map(Number);
   const mesAtual=ano===agora.getFullYear()&&mes===agora.getMonth()+1;
   $('upd').textContent=dados.atualizado||'--';
-  $('title').textContent='Quem está mais perto da meta em '+(MESES[(mes||1)-1]);
   if(!mesAtual){$('aviso').textContent='Ainda com os números de '+MESES[(mes||1)-1];$('aviso').hidden=false;}
+  if(fixa)loja(mes);else rede(mes);
+}
 
-  const vend=LOJAS.flatMap(l=>{const mi=l.meta/l.vendedores.length;return l.vendedores.map(x=>({n:x.nome,v:x.vendido,l,p:mi?x.vendido/mi:0}))}).sort((a,b)=>b.p-a.p);
+function rede(mes){
+  const r=ritmo(new Date());
+  $('title').textContent='Quem está mais perto da meta em '+(MESES[(mes||1)-1]);
+  const vend=LOJAS.flatMap(l=>{const mi=l.meta/l.vendedores.length;return l.vendedores.map(x=>({n:x.nome,v:x.vendido,t:x.ticket,l,p:mi?x.vendido/mi:0}))}).sort((a,b)=>b.p-a.p);
   const MAX=1.3;
   $('race').style.setProperty('--linhas',Math.ceil(vend.length/2));
   $('race').innerHTML=vend.map((x,i)=>`<div class="lane">
@@ -187,7 +226,7 @@ function montar(){
     <div class="track"><div class="fill" style="width:${Math.min(x.p,MAX)/MAX*100}%"></div>
       <div class="pace" style="left:${r/MAX*100}%"></div><div class="goal" style="left:${100/MAX}%"></div>
       <div class="runner" style="left:${Math.max(3,Math.min(x.p,MAX)/MAX*100)}%">${boneco(x.n,CORES[x.l.id]||'#C4161C',i+1)}</div></div>
-    <div class="who"><b>${esc(x.n)}</b><span>Loja ${esc(x.l.id)} · ${brl(x.v)}</span> <span class="pct">${pc(x.p)}</span></div></div>`).join('');
+    <div class="who"><b>${esc(x.n)}</b><span>Loja ${esc(x.l.id)} · ${brl(x.v)}${x.t?' · ticket '+brl(x.t):''}</span> <span class="pct">${pc(x.p)}</span></div></div>`).join('');
 
   $('stores').innerHTML=LOJAS.map(l=>{
     const tot=l.vendido,ouro=l.meta+60000,p=l.meta?tot/l.meta:0;
@@ -198,30 +237,70 @@ function montar(){
       <div class="pace" style="left:${r*l.meta/ouro*100}%"></div></div>
       <div class="pct">${pc(p)}${nivel?`<span class="lvl">${nivel[1]} batida</span>`:''}</div></div>`;
   }).join('');
-  loja();
 }
 
-function loja(){
-  const l=LOJAS[idx];if(!l)return;
+// dias de loja aberta que faltam, contando hoje (domingo e feriado não contam; 24 e 31 valem meio)
+function diasRestantes(){
+  if(typeof dados.dias_uteis_restantes==='number')return dados.dias_uteis_restantes;
+  const d=new Date(),r=ritmo(d);
+  const y=d.getFullYear(),m=d.getMonth(),last=new Date(y,m+1,0).getDate();let tot=0;
+  for(let i=1;i<=last;i++){const dt=new Date(y,m,i);if(!(dt.getDay()===0||(m===11&&i===25)||(m===0&&i===1)))tot+=(m===11&&(i===24||i===31))?.5:1}
+  return Math.max(0,tot*(1-r)+1);
+}
+
+function jogador(x,l,mi,pos,dias){
+  const passos=(dados.degraus_vendedor||[0,10000,20000,30000]).map(d=>mi+d);
+  const topo=passos[passos.length-1]*1.04;
+  const bateu=passos.filter(v=>x.vendido>=v).length;
+  const alvo=passos[bateu];
+  let falta;
+  if(alvo==null)falta=`<div class="falta ok">Bateu a Ouro!</div>`;
+  else{
+    const resta=alvo-x.vendido;
+    falta=`<div class="falta">${dias>0?`Faltam ${brl(resta/dias)} por dia`:`Faltam ${brl(resta)}`} para a ${NIVEIS[bateu]}</div>`;
+  }
+  const barra=`<div class="xp"><div class="f" style="width:${Math.min(x.vendido/topo,1)*100}%"></div>
+    ${passos.map((v,i)=>`<div class="bd${x.vendido>=v?' ok':''}" style="left:${v/topo*100}%"><span>${NIVEIS[i]}</span></div>`).join('')}</div>`;
+  const stats=`<div class="stats"><div><small>Ticket médio</small><b>${x.ticket?brl(x.ticket):'--'}</b></div><div><small>Atendimentos</small><b>${x.atendimentos??'--'}</b></div></div>`;
+  const nivel=bateu?`<span class="nivel n${bateu}">${NIVEIS[bateu-1]} batida</span>`:`<span class="nivel">${pc(mi?x.vendido/mi:0)} da meta</span>`;
+  if(pos>3)return `<div class="cart"><div class="linha1"><span class="pos">${pos}º</span><div style="min-width:0;flex:1"><div class="nome">${esc(x.nome)}</div><div class="valor">${brl(x.vendido)}</div></div>${nivel}</div>${barra}${stats}${falta}</div>`;
+  return `<div class="jog p${pos}"><div class="cart"><div class="medal">${pos}º</div>
+    <div class="fig">${boneco(x.nome,CORES[l.id]||'#C4161C',pos)}</div>
+    <div class="nome">${esc(x.nome)}</div><div class="valor">${brl(x.vendido)}</div>${nivel}
+    ${barra}${stats}${falta}</div><div class="degrau">${pos}º</div></div>`;
+}
+
+function loja(mes){
+  const l=LOJAS.find(x=>x.id===fixa);
+  if(!l){$('arena').innerHTML='<div class="vazio">Loja não encontrada.</div>';return}
   const mi=l.meta/l.vendedores.length;
-  $('storeTitle').textContent=`Ranking da Loja ${l.id}`+(l.nome?` · ${l.nome}`:'');
-  $('dots').innerHTML=fixa?'':LOJAS.map((x,i)=>`<i class="${i===idx?'on':''}"></i>`).join('');
+  const p=l.meta?l.vendido/l.meta:0;
+  $('title').textContent=`Placar da Loja ${l.id}${l.nome?' · '+l.nome:''} · loja em ${pc(p)} da meta`;
   const ord=[...l.vendedores].sort((a,b)=>b.vendido-a.vendido);
   const top=ord.slice(0,3),lugar=top.length===3?[1,0,2]:top.length===2?[1,0]:[0];
-  const deg=(x,r)=>`<div class="deg p${r}">${boneco(x.nome,CORES[l.id]||'#C4161C',r)}<b>${esc(x.nome)}</b>
-    <span class="pct">${pc(mi?x.vendido/mi:0)}</span><span class="v">${brl(x.vendido)} de ${brl(mi)}</span><div class="base">${r}º</div></div>`;
-  $('crew').innerHTML=`<div class="podio" style="grid-template-columns:repeat(${top.length},minmax(0,1fr));max-width:${top.length*340}px">${lugar.map(i=>deg(top[i],i+1)).join('')}</div>`+
-    (ord.length>3?`<div class="resto">${ord.slice(3).map((x,i)=>`<div><b>${i+4}º ${esc(x.nome)}</b> <b>${pc(mi?x.vendido/mi:0)}</b> <span>${brl(x.vendido)} de ${brl(mi)}</span></div>`).join('')}</div>`:'');
-  document.querySelectorAll('.st').forEach((e,i)=>e.classList.toggle('on',i===idx));
+  const dias=diasRestantes();
+  const podio=`<div class="podio" style="grid-template-columns:repeat(${top.length},minmax(0,1fr))">${lugar.map(i=>jogador(top[i],l,mi,i+1,dias)).join('')}</div>`;
+  const resto=ord.slice(3);
+  $('arena').className=resto.length?'':'sem-resto';
+  $('arena').innerHTML=podio+(resto.length?`<div id="resto">${resto.map((x,i)=>jogador(x,l,mi,i+4,dias)).join('')}</div>`:'');
+  const o=l.ontem;let pl='';
+  if(o&&(o.maior||(o.subiram&&o.subiram.length))){
+    pl=`<div class="tit">Placar de ontem · ${esc(o.dia)}</div>`;
+    if(o.maior)pl+=`<div class="it">★ Mais vendeu: <b>${esc(o.maior.nome)}</b> com <b>${brl(o.maior.vendido)}</b></div>`;
+    if(o.subiram&&o.subiram.length)pl+=`<div class="it">${o.subiram.slice(0,2).map(s=>`<span class="up">▲</span> <b>${esc(s.nome)}</b> subiu do ${s.de}º para o ${s.para}º`).join(' &nbsp; ')}</div>`;
+    else pl+=`<div class="it">Ninguém trocou de posição ontem</div>`;
+  }
+  $('placar').innerHTML=pl;
 }
 
+modo();
 carregar();
-if(!fixa)setInterval(()=>{if(LOJAS.length){idx=(idx+1)%LOJAS.length;loja()}},12000);
+window.addEventListener('hashchange',()=>{modo();montar()});
 // busca os números novos a cada 2 minutos e quando a aba volta a aparecer (o Faturômetro grava de hora em hora)
 setInterval(carregar,2*60*1000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)carregar()});
 // se a tela for melhorada, recarrega sozinha
-const VERSAO='4';
+const VERSAO='5';
 setInterval(async()=>{try{const t=await (await fetch('ranking.html?t='+Date.now(),{cache:'no-store'})).text();const m=t.match(/const VERSAO='(\d+)'/);if(m&&m[1]!==VERSAO)location.reload()}catch(e){}},10*60*1000);
 // recarrega a página uma vez por dia, de madrugada, para pegar melhorias da tela
 setInterval(()=>{const h=new Date();if(h.getHours()===4&&h.getMinutes()<10)location.reload()},10*60*1000);

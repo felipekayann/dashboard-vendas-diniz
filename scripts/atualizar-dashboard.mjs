@@ -15,7 +15,7 @@
 import { chromium } from 'playwright';
 import fs from 'node:fs';
 import path from 'node:path';
-import { gravarRespostas, gravarVendedores, lerMetas, textosDoGrafico, mapearPainel } from './vendedores.mjs';
+import { gravarRespostas, gravarVendedores, lerMetas, textosDoGrafico, vendasNaTela, atendimentosNaTela } from './vendedores.mjs';
 
 const TZ = 'America/Sao_Paulo';
 const BI_URL = 'https://bi.dataweb.com.br/database/0/dashboard/view?id=Faturometro';
@@ -341,16 +341,7 @@ async function main() {
     // --- Ranking dos vendedores (mês até agora). Nunca derruba a atualização. ---
     await page.waitForTimeout(3_000);
     const textosGrafico = await textosDoGrafico(page);
-    await mapearPainel(page); // diagnóstico temporário (ticket médio / clientes por vendedor)
-    gravarVendedores({
-      respostas: respostasBI,
-      textos: textosGrafico,
-      totalMes: somaT(padrao),
-      lojasMes: padrao,
-      metas: lerMetas(html),
-      carimbo: `${String(t.dia).padStart(2, '0')}/${String(t.mes).padStart(2, '0')}/${t.ano} às ${t.hora}:${t.min}`,
-      mesISO: `${t.ano}-${String(t.mes).padStart(2, '0')}`,
-    });
+    const atendMes = await atendimentosNaTela(page, LOJAS.reduce((s, l) => s + padrao[l].atend, 0), 'mês');
 
     // --- Passo 1: vendas de HOJE (toda execução) ---
     let hoje = null;
@@ -364,6 +355,41 @@ async function main() {
     const totalHoje = LOJAS.reduce((s, l) => s + hoje[l].total, 0);
     const atendHoje = LOJAS.reduce((s, l) => s + hoje[l].atend, 0);
     log(`hoje: ${brl(totalHoje)} em ${atendHoje} atendimentos`);
+
+    // --- Ranking: vendas de hoje e do último dia de loja aberta, por vendedor (nunca derruba) ---
+    let vendHoje = null, vendOntem = null;
+    try {
+      vendHoje = vendasNaTela(totalHoje > 0 ? await textosDoGrafico(page) : [], totalHoje, 'hoje por vendedor');
+    } catch (e) { log('hoje por vendedor falhou:', e.message); }
+    const du = new Date(Date.UTC(t.ano, t.mes - 1, t.dia - 1));
+    while (du.getUTCDay() === 0 || FERIADOS.includes(du.toISOString().slice(0, 10))) du.setUTCDate(du.getUTCDate() - 1);
+    const duISO = du.toISOString().slice(0, 10);
+    try {
+      await aplicarFiltro(page, duISO, duISO);
+      const lidoOntem = await lerResumo(page, true);
+      const totOntem = somaT(lidoOntem);
+      if (t.dia > 2 && somaT(padrao) > 0 && iguais(lidoOntem, padrao)) {
+        log(`filtro de ${duISO} não pegou; destaque de ontem fica de fora`);
+      } else {
+        const valores = vendasNaTela(totOntem > 0 ? await textosDoGrafico(page) : [], totOntem, `${duISO} por vendedor`);
+        if (valores) vendOntem = { dia: `${duISO.slice(8, 10)}/${duISO.slice(5, 7)}`, mesmoMes: du.getUTCMonth() + 1 === t.mes, valores };
+      }
+    } catch (e) { log('leitura do último dia aberto falhou:', e.message); }
+
+    const totalDUmes = diasUteis(t.ano, t.mes, ultimoDia(t.ano, t.mes));
+    gravarVendedores({
+      respostas: respostasBI,
+      textos: textosGrafico,
+      totalMes: somaT(padrao),
+      lojasMes: padrao,
+      metas: lerMetas(html),
+      carimbo: `${String(t.dia).padStart(2, '0')}/${String(t.mes).padStart(2, '0')}/${t.ano} às ${t.hora}:${t.min}`,
+      mesISO: `${t.ano}-${String(t.mes).padStart(2, '0')}`,
+      atendMes,
+      hoje: vendHoje,
+      ontem: vendOntem,
+      diasRestantes: totalDUmes - diasUteis(t.ano, t.mes, t.dia - 1),
+    });
 
     html = trocar(html,
       /const TODAY = \{[\s\S]*?\n\};/,
