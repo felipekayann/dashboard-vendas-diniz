@@ -69,10 +69,11 @@ main[hidden]{display:none!important}
 .p1 .cart{border-color:#FDB913;box-shadow:0 0 2.2vw rgba(253,185,19,.35),0 .6vh 0 rgba(0,0,0,.35)}
 .p2 .cart{border-color:#c9ccd1}
 .p3 .cart{border-color:#F58220}
-.medal{position:absolute;top:-2.6vh;left:50%;transform:translateX(-50%);width:clamp(44px,4.6vw,96px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:1.9em;color:#2a1600;background:radial-gradient(circle at 35% 30%,#fff3c4,#FDB913 55%,#b87f00);border:3px solid #fff;box-shadow:0 .4vh 0 rgba(0,0,0,.4)}
+.topo{display:flex;align-items:center;justify-content:center;gap:1vw;flex-wrap:wrap}
+.medal{flex:none;width:clamp(44px,4.2vw,90px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:1.9em;color:#2a1600;background:radial-gradient(circle at 35% 30%,#fff3c4,#FDB913 55%,#b87f00);border:3px solid #fff;box-shadow:0 .4vh 0 rgba(0,0,0,.4)}
 .p2 .medal{background:radial-gradient(circle at 35% 30%,#ffffff,#c9ccd1 55%,#8d929a);color:#1d1d1d}
 .p3 .medal{background:radial-gradient(circle at 35% 30%,#ffd9b0,#F58220 55%,#a84d06);color:#2a1000}
-.fig{display:flex;justify-content:center;margin-top:3.6vh}
+.fig{display:flex;justify-content:center}
 .fig svg{height:clamp(60px,10vh,170px)}
 .p1 .fig svg{height:clamp(72px,13vh,210px)}
 .nome{font-weight:800;font-size:1.55em;line-height:1.05;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -93,10 +94,10 @@ main[hidden]{display:none!important}
 .stats b{font-size:1.25em}
 .falta{background:#FDB913;color:#2a1600;border-radius:10px;padding:.55vh .5vw;font-weight:800;line-height:1.15;font-size:1.02em}
 .falta.ok{background:#2f7d32;color:#fff}
-.degrau{margin-top:.6vh;border-radius:10px 10px 0 0;display:flex;align-items:flex-start;justify-content:center;font-weight:800;font-size:1.8em;line-height:1.1;overflow:hidden}
+.degrau{margin-top:.6vh;border-radius:10px 10px 0 0}
 .p1 .degrau{height:clamp(34px,6vh,110px);background:linear-gradient(#FDB913,#c48b00);color:#2a1600}
 .p2 .degrau{height:clamp(24px,4vh,76px);background:linear-gradient(#e3e5e8,#9ea3ab);color:#1d1d1d}
-.p3 .degrau{height:clamp(16px,2.6vh,50px);background:linear-gradient(#F58220,#b55607);color:#fff;font-size:1.2em}
+.p3 .degrau{height:clamp(16px,2.6vh,50px);background:linear-gradient(#F58220,#b55607)}
 #resto{display:flex;flex-direction:column;gap:1vh;align-self:end}
 #resto .cart{text-align:left;border-radius:14px}
 #resto .linha1{display:flex;align-items:center;gap:.8vw}
@@ -109,7 +110,7 @@ main[hidden]{display:none!important}
 #placar .it b{color:#FDB913}
 #placar .up{color:#7ee081;font-weight:800}
 body.modo-loja footer{color:#c9a99a}
-@media(max-width:900px){#arena{grid-template-columns:minmax(0,1fr)}.podio{gap:2vw}#loja{font-size:13px}.stats{grid-template-columns:1fr}}
+@media(max-width:900px){#arena{grid-template-columns:minmax(0,1fr);flex:none;overflow:visible;gap:12px}.podio{grid-template-columns:minmax(0,1fr)!important;gap:12px;height:auto}.p1{order:-1}.p3{order:1}.degrau{display:none}#loja{font-size:14px;gap:12px}.cart{padding:10px 12px}.xp{margin:10px 4px 22px}.xp .bd{top:-6px;bottom:-2px}.xp .bd span{top:calc(100% + 4px)}#placar{flex-direction:column;gap:8px}}
 @media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}#race{grid-auto-flow:row;grid-template-columns:minmax(0,1fr);grid-template-rows:none}.lane{grid-template-columns:2em minmax(0,1fr) 8.5em}body{font-size:15px}}
 @media(prefers-reduced-motion:reduce){.fill,.runner,.bar .f,.xp .f{transition:none}}
 </style>
@@ -264,10 +265,10 @@ function jogador(x,l,mi,pos,dias){
   const stats=`<div class="stats"><div><small>Ticket médio</small><b>${x.ticket?brlc(x.ticket):'--'}</b></div><div><small>Atendimentos</small><b>${x.atendimentos??'--'}</b></div></div>`;
   const nivel=bateu?`<span class="nivel n${bateu}">${NIVEIS[bateu-1]} batida</span>`:`<span class="nivel">${pc(mi?x.vendido/mi:0)} da meta</span>`;
   if(pos>3)return `<div class="cart"><div class="linha1"><span class="pos">${pos}º</span><div style="min-width:0;flex:1"><div class="nome">${esc(x.nome)}</div><div class="valor">${brl(x.vendido)}</div></div>${nivel}</div>${barra}${stats}${falta}</div>`;
-  return `<div class="jog p${pos}"><div class="cart"><div class="medal">${pos}º</div>
-    <div class="fig">${boneco(x.nome,CORES[l.id]||'#C4161C',pos)}</div>
+  return `<div class="jog p${pos}"><div class="cart"><div class="topo"><div class="medal">${pos}º</div>
+    <div class="fig">${boneco(x.nome,CORES[l.id]||'#C4161C',pos)}</div></div>
     <div class="nome">${esc(x.nome)}</div><div class="valor">${brl(x.vendido)}</div>${nivel}
-    ${barra}${stats}${falta}</div><div class="degrau">${pos}º</div></div>`;
+    ${barra}${stats}${falta}</div><div class="degrau"></div></div>`;
 }
 
 function loja(mes){
@@ -302,7 +303,7 @@ window.addEventListener('hashchange',()=>{modo();montar()});
 setInterval(carregar,2*60*1000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)carregar()});
 // se a tela for melhorada, recarrega sozinha
-const VERSAO='7';
+const VERSAO='8';
 setInterval(async()=>{try{const t=await (await fetch('ranking.html?t='+Date.now(),{cache:'no-store'})).text();const m=t.match(/const VERSAO='(\d+)'/);if(m&&m[1]!==VERSAO)location.reload()}catch(e){}},10*60*1000);
 // recarrega a página uma vez por dia, de madrugada, para pegar melhorias da tela
 setInterval(()=>{const h=new Date();if(h.getHours()===4&&h.getMinutes()<10)location.reload()},10*60*1000);
