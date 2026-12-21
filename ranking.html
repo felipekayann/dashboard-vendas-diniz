@@ -61,7 +61,7 @@ body.modo-loja{background:radial-gradient(120% 90% at 50% 0%,#5a1416 0%,#22090a 
 body.modo-loja header{background:linear-gradient(90deg,#C4161C,#8f0f14);box-shadow:0 .4vh 0 #FDB913}
 main[hidden]{display:none!important}
 #loja{flex:1;display:flex;flex-direction:column;gap:1.4vh;padding:1.6vh max(2vw,16px) 1vh;font-size:clamp(15px,1.15vw,26px)}
-#arena{flex:1;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1.25fr);gap:1.6vw;align-items:end;min-height:0}
+#arena{flex:1;overflow:hidden;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1.25fr);gap:1.6vw;align-items:end;min-height:0}
 #arena.sem-resto{grid-template-columns:minmax(0,1fr)}
 .podio{display:grid;align-items:end;gap:1.4vw;height:100%}
 .jog{display:flex;flex-direction:column;align-items:stretch;min-width:0;height:100%;justify-content:flex-end}
@@ -72,16 +72,16 @@ main[hidden]{display:none!important}
 .medal{position:absolute;top:-2.6vh;left:50%;transform:translateX(-50%);width:clamp(44px,4.6vw,96px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:1.9em;color:#2a1600;background:radial-gradient(circle at 35% 30%,#fff3c4,#FDB913 55%,#b87f00);border:3px solid #fff;box-shadow:0 .4vh 0 rgba(0,0,0,.4)}
 .p2 .medal{background:radial-gradient(circle at 35% 30%,#ffffff,#c9ccd1 55%,#8d929a);color:#1d1d1d}
 .p3 .medal{background:radial-gradient(circle at 35% 30%,#ffd9b0,#F58220 55%,#a84d06);color:#2a1000}
-.fig{display:flex;justify-content:center;margin-top:2.2vh}
-.fig svg{height:clamp(70px,12vh,190px)}
-.p1 .fig svg{height:clamp(84px,15vh,230px)}
+.fig{display:flex;justify-content:center;margin-top:3.6vh}
+.fig svg{height:clamp(60px,10vh,170px)}
+.p1 .fig svg{height:clamp(72px,13vh,210px)}
 .nome{font-weight:800;font-size:1.55em;line-height:1.05;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .p1 .nome{font-size:1.85em}
 .valor{font-weight:800;font-size:2.1em;line-height:1;color:#FDB913}
 .p1 .valor{font-size:2.6em}
 .nivel{display:inline-block;margin:0 auto;font-weight:800;font-size:.8em;letter-spacing:.06em;text-transform:uppercase;padding:.2em .7em;border-radius:99px;background:#5b2224;color:#E4D2BC}
 .nivel.n1{background:#fff;color:#8f0f14}.nivel.n2{background:#F58220;color:#2a1000}.nivel.n3{background:#C4161C;color:#fff}.nivel.n4{background:#FDB913;color:#2a1600}
-.xp{position:relative;height:clamp(16px,2.4vh,34px);background:#4a1c1e;border-radius:99px;margin:1.6vh .2vw 2.6vh;border:2px solid #000}
+.xp{position:relative;height:clamp(14px,2.1vh,30px);background:#4a1c1e;border-radius:99px;margin:1.3vh .2vw 2.4vh;border:2px solid #000}
 .xp .f{position:absolute;inset:0 auto 0 0;border-radius:99px;background:linear-gradient(90deg,#F58220,#FDB913);transition:width 1.6s ease}
 .xp .bd{position:absolute;top:-1.3vh;bottom:-.3vh;width:3px;background:#fff;opacity:.85}
 .xp .bd span{position:absolute;top:calc(100% + .5vh);left:50%;transform:translateX(-50%);font-size:.62em;font-weight:700;color:#E4D2BC;white-space:nowrap}
@@ -93,10 +93,10 @@ main[hidden]{display:none!important}
 .stats b{font-size:1.25em}
 .falta{background:#FDB913;color:#2a1600;border-radius:10px;padding:.55vh .5vw;font-weight:800;line-height:1.15;font-size:1.02em}
 .falta.ok{background:#2f7d32;color:#fff}
-.degrau{margin-top:.8vh;border-radius:10px 10px 0 0;display:flex;align-items:flex-start;justify-content:center;font-weight:800;font-size:2.3em;padding-top:.3vh}
-.p1 .degrau{height:clamp(40px,8vh,130px);background:linear-gradient(#FDB913,#c48b00);color:#2a1600}
-.p2 .degrau{height:clamp(28px,5vh,90px);background:linear-gradient(#e3e5e8,#9ea3ab);color:#1d1d1d}
-.p3 .degrau{height:clamp(18px,3vh,60px);background:linear-gradient(#F58220,#b55607);color:#fff;font-size:1.8em}
+.degrau{margin-top:.6vh;border-radius:10px 10px 0 0;display:flex;align-items:flex-start;justify-content:center;font-weight:800;font-size:1.8em;line-height:1.1;overflow:hidden}
+.p1 .degrau{height:clamp(34px,6vh,110px);background:linear-gradient(#FDB913,#c48b00);color:#2a1600}
+.p2 .degrau{height:clamp(24px,4vh,76px);background:linear-gradient(#e3e5e8,#9ea3ab);color:#1d1d1d}
+.p3 .degrau{height:clamp(16px,2.6vh,50px);background:linear-gradient(#F58220,#b55607);color:#fff;font-size:1.2em}
 #resto{display:flex;flex-direction:column;gap:1vh;align-self:end}
 #resto .cart{text-align:left;border-radius:14px}
 #resto .linha1{display:flex;align-items:center;gap:.8vw}
@@ -285,10 +285,12 @@ function loja(mes){
   $('arena').innerHTML=podio+(resto.length?`<div id="resto">${resto.map((x,i)=>jogador(x,l,mi,i+4,dias)).join('')}</div>`:'');
   const o=l.ontem;let pl='';
   if(o&&(o.maior||(o.subiram&&o.subiram.length))){
-    pl=`<div class="tit">Placar de ontem · ${esc(o.dia)}</div>`;
+    const on=new Date(Date.now()-864e5),ontemTxt=String(on.getDate()).padStart(2,'0')+'/'+String(on.getMonth()+1).padStart(2,'0');
+    const ehOntem=o.dia===ontemTxt;
+    pl=`<div class="tit">${ehOntem?'Placar de ontem':'Último dia aberto'} · ${esc(o.dia)}</div>`;
     if(o.maior)pl+=`<div class="it">★ Mais vendeu: <b>${esc(o.maior.nome)}</b> com <b>${brl(o.maior.vendido)}</b></div>`;
     if(o.subiram&&o.subiram.length)pl+=`<div class="it">${o.subiram.slice(0,2).map(s=>`<span class="up">▲</span> <b>${esc(s.nome)}</b> subiu do ${s.de}º para o ${s.para}º`).join(' &nbsp; ')}</div>`;
-    else pl+=`<div class="it">Ninguém trocou de posição ontem</div>`;
+    else pl+=`<div class="it">Ninguém trocou de posição ${ehOntem?'ontem':'nesse dia'}</div>`;
   }
   $('placar').innerHTML=pl;
 }
@@ -300,7 +302,7 @@ window.addEventListener('hashchange',()=>{modo();montar()});
 setInterval(carregar,2*60*1000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)carregar()});
 // se a tela for melhorada, recarrega sozinha
-const VERSAO='5';
+const VERSAO='6';
 setInterval(async()=>{try{const t=await (await fetch('ranking.html?t='+Date.now(),{cache:'no-store'})).text();const m=t.match(/const VERSAO='(\d+)'/);if(m&&m[1]!==VERSAO)location.reload()}catch(e){}},10*60*1000);
 // recarrega a página uma vez por dia, de madrugada, para pegar melhorias da tela
 setInterval(()=>{const h=new Date();if(h.getHours()===4&&h.getMinutes()<10)location.reload()},10*60*1000);
