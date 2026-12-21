@@ -1,5 +1,5 @@
 {
-  "atualizado": "21/12/2026 às 09:39",
+  "atualizado": "21/12/2026 às 09:41",
   "dias_uteis_restantes": 8,
   "degraus_vendedor": [
     0,
@@ -18,22 +18,22 @@
         {
           "nome": "Alandra",
           "vendido": 52306.3,
-          "atendimentos": null,
-          "ticket": null,
+          "atendimentos": 38,
+          "ticket": 1376.48,
           "hoje": 0
         },
         {
           "nome": "Emili",
           "vendido": 58237,
-          "atendimentos": null,
-          "ticket": null,
+          "atendimentos": 42,
+          "ticket": 1386.6,
           "hoje": 0
         },
         {
           "nome": "Júlia",
           "vendido": 52915,
-          "atendimentos": null,
-          "ticket": null,
+          "atendimentos": 39,
+          "ticket": 1356.79,
           "hoje": 1190
         }
       ],
@@ -61,15 +61,15 @@
         {
           "nome": "Sabrina",
           "vendido": 38310,
-          "atendimentos": null,
-          "ticket": null,
+          "atendimentos": 29,
+          "ticket": 1321.03,
           "hoje": 0
         },
         {
           "nome": "Luara",
           "vendido": 36643.4,
-          "atendimentos": null,
-          "ticket": null,
+          "atendimentos": 30,
+          "ticket": 1221.45,
           "hoje": 0
         }
       ],
@@ -91,22 +91,22 @@
         {
           "nome": "Jessica",
           "vendido": 45354,
-          "atendimentos": null,
-          "ticket": null,
+          "atendimentos": 24,
+          "ticket": 1889.75,
           "hoje": 0
         },
         {
           "nome": "Ana",
           "vendido": 27083,
-          "atendimentos": null,
-          "ticket": null,
+          "atendimentos": 19,
+          "ticket": 1425.42,
           "hoje": 0
         },
         {
           "nome": "Larissa",
           "vendido": 20885,
-          "atendimentos": null,
-          "ticket": null,
+          "atendimentos": 15,
+          "ticket": 1392.33,
           "hoje": 0
         }
       ],
@@ -128,29 +128,29 @@
         {
           "nome": "Maria Eduarda",
           "vendido": 41884,
-          "atendimentos": null,
-          "ticket": null,
+          "atendimentos": 26,
+          "ticket": 1610.92,
           "hoje": 0
         },
         {
           "nome": "Roseli",
           "vendido": 63091,
-          "atendimentos": null,
-          "ticket": null,
+          "atendimentos": 31,
+          "ticket": 2035.19,
           "hoje": 0
         },
         {
           "nome": "Monica",
           "vendido": 21849,
-          "atendimentos": null,
-          "ticket": null,
+          "atendimentos": 15,
+          "ticket": 1456.6,
           "hoje": 0
         },
         {
           "nome": "Amanda",
           "vendido": 27800,
-          "atendimentos": null,
-          "ticket": null,
+          "atendimentos": 16,
+          "ticket": 1737.5,
           "hoje": 0
         }
       ],
@@ -172,15 +172,15 @@
         {
           "nome": "Rosiane",
           "vendido": 28795,
-          "atendimentos": null,
-          "ticket": null,
+          "atendimentos": 22,
+          "ticket": 1308.86,
           "hoje": 0
         },
         {
           "nome": "Brenda",
           "vendido": 17336,
-          "atendimentos": null,
-          "ticket": null,
+          "atendimentos": 11,
+          "ticket": 1576,
           "hoje": 0
         }
       ],
@@ -202,15 +202,15 @@
         {
           "nome": "Brenda C.",
           "vendido": 32095.9,
-          "atendimentos": null,
-          "ticket": null,
+          "atendimentos": 26,
+          "ticket": 1234.46,
           "hoje": 0
         },
         {
           "nome": "Samia",
           "vendido": 28984.9,
-          "atendimentos": null,
-          "ticket": null,
+          "atendimentos": 23,
+          "ticket": 1260.21,
           "hoje": 0
         }
       ],
@@ -232,15 +232,15 @@
         {
           "nome": "Carolina",
           "vendido": 48027,
-          "atendimentos": null,
-          "ticket": null,
+          "atendimentos": 31,
+          "ticket": 1549.26,
           "hoje": 0
         },
         {
           "nome": "Laís",
           "vendido": 26074.9,
-          "atendimentos": null,
-          "ticket": null,
+          "atendimentos": 27,
+          "ticket": 965.74,
           "hoje": 0
         }
       ],
