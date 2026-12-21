@@ -311,7 +311,7 @@ function loja(mes){
     const sobe=new Map((o.subiram||[]).map(s=>[s.nome,s.para]));
     const [dd,mm]=(o.dia||'').split('/').map(Number),ano=+(dados.mes||'').slice(0,4)||new Date().getFullYear();
     const sem=dd&&mm?['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'][new Date(ano-(mm===12&&new Date().getMonth()===0?1:0),mm-1,dd).getDay()]:'Último dia';
-    pl+=faixa('ult',o.dia===ontemTxt?'Ontem':sem,`${esc(o.dia)} · último dia aberto`,lista,sobe);
+    pl+=faixa('ult',o.dia===ontemTxt?'Ontem':sem,esc(o.dia),lista,null);
   }
   $('placar').innerHTML=pl;
 }
@@ -323,7 +323,7 @@ window.addEventListener('hashchange',()=>{modo();montar()});
 setInterval(carregar,2*60*1000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)carregar()});
 // se a tela for melhorada, recarrega sozinha
-const VERSAO='11';
+const VERSAO='12';
 setInterval(async()=>{try{const t=await (await fetch('ranking.html?t='+Date.now(),{cache:'no-store'})).text();const m=t.match(/const VERSAO='(\d+)'/);if(m&&m[1]!==VERSAO)location.reload()}catch(e){}},10*60*1000);
 // recarrega a página uma vez por dia, de madrugada, para pegar melhorias da tela
 setInterval(()=>{const h=new Date();if(h.getHours()===4&&h.getMinutes()<10)location.reload()},10*60*1000);
