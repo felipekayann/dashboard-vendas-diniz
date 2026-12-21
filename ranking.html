@@ -57,7 +57,7 @@ h2 small{font-weight:500;font-size:.6em;color:var(--soft)}
 footer{padding:0 max(2vw,16px) 1.2vh;color:var(--soft);font-size:.8em}
 
 /* ---------- placar da loja (#loja-XX) ---------- */
-body.modo-loja{background:radial-gradient(120% 90% at 50% 0%,#5a1416 0%,#22090a 55%,#140506 100%);color:#fff7ee}
+body.modo-loja{background:#140506 radial-gradient(120% 90% at 50% 0%,#5a1416 0%,#22090a 55%,#140506 100%) no-repeat;background-size:100% 100vh;color:#fff7ee}
 body.modo-loja header{background:linear-gradient(90deg,#C4161C,#8f0f14);box-shadow:0 .4vh 0 #FDB913}
 main[hidden]{display:none!important}
 #loja{flex:1;display:flex;flex-direction:column;gap:1.4vh;padding:1.6vh max(2vw,16px) 1vh;font-size:clamp(15px,1.15vw,26px)}
@@ -112,6 +112,7 @@ main[hidden]{display:none!important}
 body.modo-loja footer{color:#c9a99a}
 @media(max-width:900px){#arena{grid-template-columns:minmax(0,1fr);flex:none;overflow:visible;gap:12px}.podio{grid-template-columns:minmax(0,1fr)!important;gap:12px;height:auto}.p1{order:-1}.p3{order:1}.degrau{display:none}#loja{font-size:14px;gap:12px}.cart{padding:10px 12px}.xp{margin:10px 4px 22px}.xp .bd{top:-6px;bottom:-2px}.xp .bd span{top:calc(100% + 4px)}#placar{flex-direction:column;gap:8px}}
 @media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}#race{grid-auto-flow:row;grid-template-columns:minmax(0,1fr);grid-template-rows:none}.lane{grid-template-columns:2em minmax(0,1fr) 8.5em}body{font-size:15px}}
+@media(max-width:600px){header h1{flex-basis:100%;order:3;font-size:22px}header{gap:8px 16px}}
 @media(prefers-reduced-motion:reduce){.fill,.runner,.bar .f,.xp .f{transition:none}}
 </style>
 </head>
@@ -303,7 +304,7 @@ window.addEventListener('hashchange',()=>{modo();montar()});
 setInterval(carregar,2*60*1000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)carregar()});
 // se a tela for melhorada, recarrega sozinha
-const VERSAO='8';
+const VERSAO='9';
 setInterval(async()=>{try{const t=await (await fetch('ranking.html?t='+Date.now(),{cache:'no-store'})).text();const m=t.match(/const VERSAO='(\d+)'/);if(m&&m[1]!==VERSAO)location.reload()}catch(e){}},10*60*1000);
 // recarrega a página uma vez por dia, de madrugada, para pegar melhorias da tela
 setInterval(()=>{const h=new Date();if(h.getHours()===4&&h.getMinutes()<10)location.reload()},10*60*1000);
