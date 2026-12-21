@@ -1,5 +1,5 @@
 {
-  "atualizado": "21/12/2026 às 09:36",
+  "atualizado": "21/12/2026 às 09:39",
   "dias_uteis_restantes": 8,
   "degraus_vendedor": [
     0,
@@ -20,21 +20,21 @@
           "vendido": 52306.3,
           "atendimentos": null,
           "ticket": null,
-          "hoje": null
+          "hoje": 0
         },
         {
           "nome": "Emili",
           "vendido": 58237,
           "atendimentos": null,
           "ticket": null,
-          "hoje": null
+          "hoje": 0
         },
         {
           "nome": "Júlia",
           "vendido": 52915,
           "atendimentos": null,
           "ticket": null,
-          "hoje": null
+          "hoje": 1190
         }
       ],
       "ontem": {
@@ -43,7 +43,13 @@
           "nome": "Alandra",
           "vendido": 5384
         },
-        "subiram": []
+        "subiram": [
+          {
+            "nome": "Alandra",
+            "de": 3,
+            "para": 2
+          }
+        ]
       }
     },
     {
@@ -57,14 +63,14 @@
           "vendido": 38310,
           "atendimentos": null,
           "ticket": null,
-          "hoje": null
+          "hoje": 0
         },
         {
           "nome": "Luara",
           "vendido": 36643.4,
           "atendimentos": null,
           "ticket": null,
-          "hoje": null
+          "hoje": 0
         }
       ],
       "ontem": {
@@ -87,21 +93,21 @@
           "vendido": 45354,
           "atendimentos": null,
           "ticket": null,
-          "hoje": null
+          "hoje": 0
         },
         {
           "nome": "Ana",
           "vendido": 27083,
           "atendimentos": null,
           "ticket": null,
-          "hoje": null
+          "hoje": 0
         },
         {
           "nome": "Larissa",
           "vendido": 20885,
           "atendimentos": null,
           "ticket": null,
-          "hoje": null
+          "hoje": 0
         }
       ],
       "ontem": {
@@ -124,28 +130,28 @@
           "vendido": 41884,
           "atendimentos": null,
           "ticket": null,
-          "hoje": null
+          "hoje": 0
         },
         {
           "nome": "Roseli",
           "vendido": 63091,
           "atendimentos": null,
           "ticket": null,
-          "hoje": null
+          "hoje": 0
         },
         {
           "nome": "Monica",
           "vendido": 21849,
           "atendimentos": null,
           "ticket": null,
-          "hoje": null
+          "hoje": 0
         },
         {
           "nome": "Amanda",
           "vendido": 27800,
           "atendimentos": null,
           "ticket": null,
-          "hoje": null
+          "hoje": 0
         }
       ],
       "ontem": {
@@ -168,14 +174,14 @@
           "vendido": 28795,
           "atendimentos": null,
           "ticket": null,
-          "hoje": null
+          "hoje": 0
         },
         {
           "nome": "Brenda",
           "vendido": 17336,
           "atendimentos": null,
           "ticket": null,
-          "hoje": null
+          "hoje": 0
         }
       ],
       "ontem": {
@@ -198,14 +204,14 @@
           "vendido": 32095.9,
           "atendimentos": null,
           "ticket": null,
-          "hoje": null
+          "hoje": 0
         },
         {
           "nome": "Samia",
           "vendido": 28984.9,
           "atendimentos": null,
           "ticket": null,
-          "hoje": null
+          "hoje": 0
         }
       ],
       "ontem": {
@@ -228,14 +234,14 @@
           "vendido": 48027,
           "atendimentos": null,
           "ticket": null,
-          "hoje": null
+          "hoje": 0
         },
         {
           "nome": "Laís",
           "vendido": 26074.9,
           "atendimentos": null,
           "ticket": null,
-          "hoje": null
+          "hoje": 0
         }
       ],
       "ontem": {
