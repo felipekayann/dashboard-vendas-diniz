@@ -1,5 +1,5 @@
 {
-  "atualizado": "21/12/2026 às 09:54",
+  "atualizado": "21/12/2026 às 10:14",
   "dias_uteis_restantes": 8,
   "degraus_vendedor": [
     0,
@@ -110,7 +110,7 @@
       "id": "03",
       "nome": "Foz",
       "meta": 150000,
-      "vendido": 94081,
+      "vendido": 96581,
       "vendedores": [
         {
           "nome": "Jessica",
@@ -121,10 +121,10 @@
         },
         {
           "nome": "Ana",
-          "vendido": 27083,
-          "atendimentos": 19,
-          "ticket": 1425.42,
-          "hoje": 0
+          "vendido": 29583,
+          "atendimentos": 20,
+          "ticket": 1479.15,
+          "hoje": 2500
         },
         {
           "nome": "Larissa",
