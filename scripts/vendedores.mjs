@@ -241,7 +241,8 @@ export function gravarVendedores({ respostas, textos, totalMes, lojasMes, metas,
       const eq = equipe.filter(x => x.loja === l.id);
       const lista = eq.map(e => ({ e, ontem: ontemPor.get(e) || 0 }));
       const melhor = [...lista].sort((a, b) => b.ontem - a.ontem)[0];
-      const out = { dia: ontem.dia, maior: melhor && melhor.ontem > 0 ? { nome: melhor.e.nome, vendido: r2(melhor.ontem) } : null, subiram: [] };
+      const out = { dia: ontem.dia, maior: melhor && melhor.ontem > 0 ? { nome: melhor.e.nome, vendido: r2(melhor.ontem) } : null, subiram: [],
+        vendas: [...lista].sort((a, b) => b.ontem - a.ontem).map(x => ({ nome: x.e.nome, vendido: r2(x.ontem) })) };
       if (ontem.mesmoMes && hojePor) {
         const ateOntem = eq.map(e => ({ e, v: (vendidoPor.get(e) || 0) - (hojePor.get(e) || 0) }));
         const antes = ateOntem.map(x => ({ e: x.e, v: x.v - (ontemPor.get(x.e) || 0) }));

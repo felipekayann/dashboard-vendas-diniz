@@ -104,13 +104,21 @@ main[hidden]{display:none!important}
 #resto .pos{font-weight:800;font-size:2em;color:#E4D2BC}
 #resto .nome{font-size:1.35em}
 #resto .valor{font-size:1.6em}
-#placar{display:flex;gap:1.2vw;align-items:stretch;flex-wrap:wrap}
-#placar .tit{background:#FDB913;color:#2a1600;font-weight:800;border-radius:12px;padding:.8vh 1vw;display:flex;align-items:center;font-size:1.15em;text-transform:uppercase;letter-spacing:.04em}
-#placar .it{flex:1;background:rgba(0,0,0,.35);border:2px solid #6e2a2c;border-radius:12px;padding:.8vh 1vw;font-size:1.25em;display:flex;align-items:center;gap:.6em}
-#placar .it b{color:#FDB913}
-#placar .up{color:#7ee081;font-weight:800}
+#placar{display:flex;flex-direction:column;gap:.9vh}
+.faixa{display:grid;grid-template-columns:clamp(150px,15vw,320px) minmax(0,1fr);gap:1vw;align-items:stretch}
+.faixa .tit{background:#FDB913;color:#2a1600;font-weight:800;border-radius:12px;padding:.7vh 1vw;display:flex;flex-direction:column;justify-content:center;font-size:1.15em;text-transform:uppercase;letter-spacing:.04em;line-height:1.1}
+.faixa .tit small{font-size:.78em;letter-spacing:0}
+.faixa.ult .tit{background:#E4D2BC}
+.chips{display:flex;flex-wrap:wrap;gap:.6vw;align-items:stretch}
+.chip{flex:1 1 0;min-width:9em;background:rgba(0,0,0,.35);border:2px solid #6e2a2c;border-radius:12px;padding:.6vh .9vw;display:flex;align-items:center;justify-content:space-between;gap:.6em;font-size:1.25em}
+.chip .n{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip b{color:#FDB913;white-space:nowrap}
+.chip.zero b{color:#c9a99a;font-weight:700}
+.chip.top{border-color:#FDB913}
+.chip .up{color:#7ee081;font-weight:800;font-size:.8em;white-space:nowrap}
+.faixa .vazio{font-size:1.1em;justify-content:flex-start;padding:0 .5vw}
 body.modo-loja footer{color:#c9a99a}
-@media(max-width:900px){#arena{grid-template-columns:minmax(0,1fr);flex:none;overflow:visible;gap:12px}.podio{grid-template-columns:minmax(0,1fr)!important;gap:12px;height:auto}.p1{order:-1}.p3{order:1}.degrau{display:none}#loja{font-size:14px;gap:12px}.cart{padding:10px 12px}.xp{margin:10px 4px 22px}.xp .bd{top:-6px;bottom:-2px}.xp .bd span{top:calc(100% + 4px)}#placar{flex-direction:column;gap:8px}}
+@media(max-width:900px){#arena{grid-template-columns:minmax(0,1fr);flex:none;overflow:visible;gap:12px}.podio{grid-template-columns:minmax(0,1fr)!important;gap:12px;height:auto}.p1{order:-1}.p3{order:1}.degrau{display:none}#loja{font-size:14px;gap:12px}.cart{padding:10px 12px}.xp{margin:10px 4px 22px}.xp .bd{top:-6px;bottom:-2px}.xp .bd span{top:calc(100% + 4px)}#placar{gap:10px}.faixa{grid-template-columns:minmax(0,1fr);gap:6px}.chips{flex-direction:column;gap:6px}.chip{flex:none;min-width:0;padding:8px 12px}}
 @media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}#race{grid-auto-flow:row;grid-template-columns:minmax(0,1fr);grid-template-rows:none}.lane{grid-template-columns:2em minmax(0,1fr) 8.5em}body{font-size:15px}}
 @media(max-width:600px){header h1{flex-basis:100%;order:3;font-size:22px}header{gap:8px 16px}}
 @media(prefers-reduced-motion:reduce){.fill,.runner,.bar .f,.xp .f{transition:none}}
@@ -285,14 +293,23 @@ function loja(mes){
   const resto=ord.slice(3);
   $('arena').className=resto.length?'':'sem-resto';
   $('arena').innerHTML=podio+(resto.length?`<div id="resto">${resto.map((x,i)=>jogador(x,l,mi,i+4,dias)).join('')}</div>`:'');
-  const o=l.ontem;let pl='';
-  if(o&&(o.maior||(o.subiram&&o.subiram.length))){
+  const faixa=(cls,tit,sub,lista,sobe)=>{
+    if(!lista)return '';
+    const max=Math.max(0,...lista.map(v=>v.vendido||0));
+    const chips=lista.length?lista.map(v=>{const s=sobe&&sobe.get(v.nome);
+      return `<div class="chip${v.vendido>0?'':' zero'}${v.vendido>0&&v.vendido===max?' top':''}"><span class="n">${v.vendido>0&&v.vendido===max?'★ ':''}${esc(v.nome)}${s?` <span class="up">▲ ${s}º</span>`:''}</span><b>${v.vendido>0?brl(v.vendido):'R$ 0'}</b></div>`}).join(''):'<div class="vazio">Sem vendas</div>';
+    return `<div class="faixa ${cls}"><div class="tit">${tit}<small>${sub}</small></div><div class="chips">${chips}</div></div>`;
+  };
+  const hojeTxt=(dados.atualizado||'').slice(0,5);
+  const temHoje=l.vendedores.some(x=>x.hoje!=null);
+  let pl=temHoje?faixa('hoje','Hoje',`${esc(hojeTxt)} até ${esc((dados.atualizado||'').split('às ')[1]||'agora')}`,
+    [...l.vendedores].map(x=>({nome:x.nome,vendido:x.hoje||0})).sort((a,b)=>b.vendido-a.vendido)):'';
+  const o=l.ontem;
+  if(o){
     const on=new Date(Date.now()-864e5),ontemTxt=String(on.getDate()).padStart(2,'0')+'/'+String(on.getMonth()+1).padStart(2,'0');
-    const ehOntem=o.dia===ontemTxt;
-    pl=`<div class="tit">${ehOntem?'Placar de ontem':'Último dia aberto'} · ${esc(o.dia)}</div>`;
-    if(o.maior)pl+=`<div class="it">★ Mais vendeu: <b>${esc(o.maior.nome)}</b> com <b>${brl(o.maior.vendido)}</b></div>`;
-    if(o.subiram&&o.subiram.length)pl+=`<div class="it">${o.subiram.slice(0,2).map(s=>`<span class="up">▲</span> <b>${esc(s.nome)}</b> subiu do ${s.de}º para o ${s.para}º`).join(' &nbsp; ')}</div>`;
-    else pl+=`<div class="it">Ninguém trocou de posição ${ehOntem?'ontem':'nesse dia'}</div>`;
+    const lista=o.vendas||(o.maior?[o.maior]:[]);
+    const sobe=new Map((o.subiram||[]).map(s=>[s.nome,s.para]));
+    pl+=faixa('ult',o.dia===ontemTxt?'Ontem':'Último dia aberto',esc(o.dia),lista,sobe);
   }
   $('placar').innerHTML=pl;
 }
@@ -304,7 +321,7 @@ window.addEventListener('hashchange',()=>{modo();montar()});
 setInterval(carregar,2*60*1000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)carregar()});
 // se a tela for melhorada, recarrega sozinha
-const VERSAO='9';
+const VERSAO='10';
 setInterval(async()=>{try{const t=await (await fetch('ranking.html?t='+Date.now(),{cache:'no-store'})).text();const m=t.match(/const VERSAO='(\d+)'/);if(m&&m[1]!==VERSAO)location.reload()}catch(e){}},10*60*1000);
 // recarrega a página uma vez por dia, de madrugada, para pegar melhorias da tela
 setInterval(()=>{const h=new Date();if(h.getHours()===4&&h.getMinutes()<10)location.reload()},10*60*1000);
