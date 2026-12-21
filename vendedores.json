@@ -1,5 +1,5 @@
 {
-  "atualizado": "20/12/2026 às 19:50",
+  "atualizado": "20/12/2026 às 23:40",
   "mes": "2026-12",
   "lojas": [
     {
@@ -118,7 +118,7 @@
       "id": "07",
       "nome": "",
       "meta": 110000,
-      "vendido": 85936.9,
+      "vendido": 86316.9,
       "vendedores": [
         {
           "nome": "Carolina",
@@ -126,7 +126,7 @@
         },
         {
           "nome": "Laís",
-          "vendido": 25694.9
+          "vendido": 26074.9
         }
       ]
     }
