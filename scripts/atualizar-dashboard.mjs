@@ -15,7 +15,7 @@
 import { chromium } from 'playwright';
 import fs from 'node:fs';
 import path from 'node:path';
-import { gravarRespostas, gravarVendedores, lerMetas, textosDoGrafico } from './vendedores.mjs';
+import { gravarRespostas, gravarVendedores, lerMetas, textosDoGrafico, mapearPainel } from './vendedores.mjs';
 
 const TZ = 'America/Sao_Paulo';
 const BI_URL = 'https://bi.dataweb.com.br/database/0/dashboard/view?id=Faturometro';
@@ -341,6 +341,7 @@ async function main() {
     // --- Ranking dos vendedores (mês até agora). Nunca derruba a atualização. ---
     await page.waitForTimeout(3_000);
     const textosGrafico = await textosDoGrafico(page);
+    await mapearPainel(page); // diagnóstico temporário (ticket médio / clientes por vendedor)
     gravarVendedores({
       respostas: respostasBI,
       textos: textosGrafico,

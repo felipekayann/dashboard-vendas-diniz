@@ -275,3 +275,45 @@ export function lerMetas(html) {
   while ((m = re.exec(bloco)) !== null) out[m[1]] = parseFloat(m[2]);
   return out;
 }
+
+/**
+ * Diagnóstico (21/12/2026): rola o painel inteiro e registra no log o título
+ * e os primeiros textos de cada gráfico/tabela, para achar ticket médio e
+ * clientes atendidos por vendedor. Só lê; nunca derruba a atualização.
+ */
+export async function mapearPainel(page) {
+  try {
+    const altura = await page.evaluate(() => document.body.scrollHeight);
+    for (let y = 0; y <= altura + 1000; y += 700) {
+      await page.evaluate(v => {
+        window.scrollTo(0, v);
+        for (const e of document.querySelectorAll('*')) {
+          if (e.scrollHeight > e.clientHeight + 50 && /auto|scroll/.test(getComputedStyle(e).overflowY)) e.scrollTop = v;
+        }
+      }, y);
+      await page.waitForTimeout(2_500);
+    }
+    await page.waitForTimeout(4_000);
+    const itens = await page.evaluate(() => {
+      const out = [];
+      const vistos = new Set();
+      const cands = [...document.querySelectorAll('[class*="dashboard-item"],[class*="dx-dashboard"],[class*="item-container"]')];
+      for (const c of cands) {
+        const t = (c.innerText || '').trim();
+        const svgT = [...c.querySelectorAll('svg text')].map(x => x.textContent.trim()).filter(Boolean);
+        const chave = (t.slice(0, 120) + '|' + svgT.slice(0, 5).join(','));
+        if (vistos.has(chave) || (!t && !svgT.length)) continue;
+        vistos.add(chave);
+        out.push({ cls: String(c.className).slice(0, 80), texto: t.slice(0, 600).replace(/\s+/g, ' '), svg: svgT.slice(0, 40).join(' | ') });
+        if (out.length > 60) break;
+      }
+      return { out, corpo: (document.body.innerText || '').replace(/\s+/g, ' ').slice(0, 6000) };
+    });
+    console.log('[mapa] corpo da página: ' + itens.corpo);
+    for (const it of itens.out) console.log(`[mapa] (${it.cls}) ${it.texto} || svg: ${it.svg}`);
+    await page.evaluate(() => { window.scrollTo(0, 0); for (const e of document.querySelectorAll('*')) if (e.scrollTop) e.scrollTop = 0; }).catch(() => {});
+    await page.waitForTimeout(3_000);
+  } catch (e) {
+    console.log('[mapa] falhou:', e.message);
+  }
+}
