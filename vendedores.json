@@ -1,5 +1,12 @@
 {
-  "atualizado": "21/12/2026 às 09:28",
+  "atualizado": "21/12/2026 às 09:34",
+  "dias_uteis_restantes": 8,
+  "degraus_vendedor": [
+    0,
+    10000,
+    20000,
+    30000
+  ],
   "mes": "2026-12",
   "lojas": [
     {
@@ -10,17 +17,27 @@
       "vendedores": [
         {
           "nome": "Alandra",
-          "vendido": 52306.3
+          "vendido": 52306.3,
+          "atendimentos": null,
+          "ticket": null,
+          "hoje": null
         },
         {
           "nome": "Emili",
-          "vendido": 58237
+          "vendido": 58237,
+          "atendimentos": null,
+          "ticket": null,
+          "hoje": null
         },
         {
           "nome": "Júlia",
-          "vendido": 52915
+          "vendido": 52915,
+          "atendimentos": null,
+          "ticket": null,
+          "hoje": null
         }
-      ]
+      ],
+      "ontem": null
     },
     {
       "id": "02",
@@ -30,13 +47,20 @@
       "vendedores": [
         {
           "nome": "Sabrina",
-          "vendido": 38310
+          "vendido": 38310,
+          "atendimentos": null,
+          "ticket": null,
+          "hoje": null
         },
         {
           "nome": "Luara",
-          "vendido": 36643.4
+          "vendido": 36643.4,
+          "atendimentos": null,
+          "ticket": null,
+          "hoje": null
         }
-      ]
+      ],
+      "ontem": null
     },
     {
       "id": "03",
@@ -46,17 +70,27 @@
       "vendedores": [
         {
           "nome": "Jessica",
-          "vendido": 45354
+          "vendido": 45354,
+          "atendimentos": null,
+          "ticket": null,
+          "hoje": null
         },
         {
           "nome": "Ana",
-          "vendido": 27083
+          "vendido": 27083,
+          "atendimentos": null,
+          "ticket": null,
+          "hoje": null
         },
         {
           "nome": "Larissa",
-          "vendido": 20885
+          "vendido": 20885,
+          "atendimentos": null,
+          "ticket": null,
+          "hoje": null
         }
-      ]
+      ],
+      "ontem": null
     },
     {
       "id": "04",
@@ -66,21 +100,34 @@
       "vendedores": [
         {
           "nome": "Maria Eduarda",
-          "vendido": 41884
+          "vendido": 41884,
+          "atendimentos": null,
+          "ticket": null,
+          "hoje": null
         },
         {
           "nome": "Roseli",
-          "vendido": 63091
+          "vendido": 63091,
+          "atendimentos": null,
+          "ticket": null,
+          "hoje": null
         },
         {
           "nome": "Monica",
-          "vendido": 21849
+          "vendido": 21849,
+          "atendimentos": null,
+          "ticket": null,
+          "hoje": null
         },
         {
           "nome": "Amanda",
-          "vendido": 27800
+          "vendido": 27800,
+          "atendimentos": null,
+          "ticket": null,
+          "hoje": null
         }
-      ]
+      ],
+      "ontem": null
     },
     {
       "id": "05",
@@ -90,13 +137,20 @@
       "vendedores": [
         {
           "nome": "Rosiane",
-          "vendido": 28795
+          "vendido": 28795,
+          "atendimentos": null,
+          "ticket": null,
+          "hoje": null
         },
         {
           "nome": "Brenda",
-          "vendido": 17336
+          "vendido": 17336,
+          "atendimentos": null,
+          "ticket": null,
+          "hoje": null
         }
-      ]
+      ],
+      "ontem": null
     },
     {
       "id": "06",
@@ -106,13 +160,20 @@
       "vendedores": [
         {
           "nome": "Brenda C.",
-          "vendido": 32095.9
+          "vendido": 32095.9,
+          "atendimentos": null,
+          "ticket": null,
+          "hoje": null
         },
         {
           "nome": "Samia",
-          "vendido": 28984.9
+          "vendido": 28984.9,
+          "atendimentos": null,
+          "ticket": null,
+          "hoje": null
         }
-      ]
+      ],
+      "ontem": null
     },
     {
       "id": "07",
@@ -122,13 +183,20 @@
       "vendedores": [
         {
           "nome": "Carolina",
-          "vendido": 48027
+          "vendido": 48027,
+          "atendimentos": null,
+          "ticket": null,
+          "hoje": null
         },
         {
           "nome": "Laís",
-          "vendido": 26074.9
+          "vendido": 26074.9,
+          "atendimentos": null,
+          "ticket": null,
+          "hoje": null
         }
-      ]
+      ],
+      "ontem": null
     }
   ],
   "sem_loja": [],
