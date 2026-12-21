@@ -352,38 +352,39 @@ export async function atendimentosNaTela(page, totalAtend, rotulo) {
       if (alvo) alvo.scrollIntoView({ block: 'center' });
     });
     await page.waitForTimeout(5_000);
-    // A grade só desenha as linhas visíveis: lê, rola a grade um pouco, lê de novo, até o fim.
+    // A grade só desenha o que já apareceu na tela: rola o painel inteiro (como uma pessoa faria)
+    // e lê a tabela a cada passo, juntando as linhas pelo nome.
     const mapa = new Map();
     let achou = false;
-    for (let passo = 0; passo < 30; passo++) {
-      const r = await page.evaluate(p => {
+    const ler = async () => {
+      const txt = await page.evaluate(() => {
         const caixas = [...document.querySelectorAll('.dx-dashboard-item-container, [class*="item-container"]')]
           .filter(e => /dio por vendedor/i.test(e.innerText || '') && /Atendimentos/.test(e.innerText || ''));
         caixas.sort((a, b) => a.innerText.length - b.innerText.length);
-        const c = caixas[0];
-        if (!c) return null;
-        const linhas = [...c.querySelectorAll('tr')].map(tr => [...tr.querySelectorAll('td,th')].map(td => (td.innerText || '').trim())).filter(r => r.some(Boolean));
-        const rolaveis = [...c.querySelectorAll('*')].filter(e => e.scrollHeight > e.clientHeight + 5);
-        let fim = true;
-        if (p === 1) { c.scrollIntoView({ block: 'end' }); fim = false; }
-        if (p === 2) { c.scrollIntoView({ block: 'start' }); fim = false; }
-        for (const e of rolaveis) {
-          if (p === 0) e.scrollTop = 0;
-          else if (e.scrollTop + e.clientHeight < e.scrollHeight - 2) { e.scrollTop += Math.max(40, e.clientHeight * 0.7); fim = false; }
-        }
-        return { linhas, fim: p > 0 && fim };
-      }, passo);
-      if (!r) break;
+        return caixas[0] ? caixas[0].innerText : null;
+      });
+      if (!txt) return;
       achou = true;
-      for (const lin of r.linhas) {
-        const cel = lin.filter(Boolean);
-        if (cel.length < 3) continue;
-        const [nome, at, tk] = cel.slice(-3);
-        if (!/^\d+$/.test(at) || !/^[\d,]+\.\d{2}$/.test(tk) || /^(Sum|Avg|Vendedor)\b/i.test(nome)) continue;
-        mapa.set(nome, parseInt(at, 10));
+      const corpo = txt.slice(txt.search(/Ticket m.dio/i) + 12);
+      const re = /([^\d\n\t]+?)\s+(\d+)\s+([\d,]+\.\d{2})/g;
+      let m;
+      while ((m = re.exec(corpo)) !== null) {
+        const nome = m[1].trim();
+        if (!nome || /^(Sum|Avg)\b/i.test(nome) || /=/.test(nome)) continue;
+        mapa.set(nome, parseInt(m[2], 10));
       }
-      if (r.fim) break;
-      await page.waitForTimeout(700);
+    };
+    await ler();
+    const altura = await page.evaluate(() => Math.max(document.body.scrollHeight, ...[...document.querySelectorAll('*')].map(e => e.scrollHeight)));
+    for (let y = 0; y <= altura + 700; y += 600) {
+      await page.evaluate(v => {
+        window.scrollTo(0, v);
+        for (const e of document.querySelectorAll('*')) {
+          if (e.scrollHeight > e.clientHeight + 50 && /auto|scroll/.test(getComputedStyle(e).overflowY)) e.scrollTop = v;
+        }
+      }, y);
+      await page.waitForTimeout(900);
+      await ler();
     }
     if (!achou) { log(`${rotulo}: tabela de ticket médio não encontrada`); return null; }
     const soma = [...mapa.values()].reduce((a, b) => a + b, 0);
