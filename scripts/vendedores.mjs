@@ -306,14 +306,18 @@ export async function textosDoGrafico(page) {
       const alvo = [...document.querySelectorAll('div')].find(e => e.childElementCount < 6 && /por vendedor/i.test(e.textContent || '') && (e.textContent || '').length < 80);
       if (alvo) alvo.scrollIntoView({ block: 'center' });
     });
-    await page.waitForTimeout(6_000);
-    const r = await page.evaluate(() => {
-      const caixas = [...document.querySelectorAll('div')].filter(e => /Fatur.metro por vendedor/i.test(e.textContent || '') && e.querySelector('svg'));
+    let r = { achou: false };
+    for (let tent = 1; tent <= 4 && !(r.achou && r.textos.length); tent++) {
+    await page.waitForTimeout(tent === 1 ? 6_000 : 5_000);
+    r = await page.evaluate(() => {
+      // Só a caixa que tem o gráfico (svg com textos); a barra do título também tem ícones em svg.
+      const caixas = [...document.querySelectorAll('div')].filter(e => /Fatur.metro por vendedor/i.test(e.textContent || '') && e.querySelector('svg text'));
       caixas.sort((a, b) => a.textContent.length - b.textContent.length);
       const c = caixas[0];
       if (!c) return { achou: false };
       return { achou: true, textos: [...c.querySelectorAll('svg text')].map(t => t.textContent.trim()).filter(Boolean), titulos: [...c.querySelectorAll('[aria-label],[title]')].slice(0, 20).map(e => e.getAttribute('aria-label') || e.getAttribute('title')) };
     });
+    }
     // Volta a tela para o topo, como estava, antes dos filtros de data.
     await page.evaluate(() => {
       const topo = [...document.querySelectorAll('div')].find(e => /Resumo fatur.metro/i.test(e.textContent || '') && (e.textContent || '').length < 60);
@@ -352,23 +356,38 @@ export async function atendimentosNaTela(page, totalAtend, rotulo) {
       if (alvo) alvo.scrollIntoView({ block: 'center' });
     });
     await page.waitForTimeout(5_000);
-    const linhas = await page.evaluate(() => {
-      const caixas = [...document.querySelectorAll('.dx-dashboard-item-container, [class*="item-container"]')]
-        .filter(e => /dio por vendedor/i.test(e.innerText || '') && /Atendimentos/.test(e.innerText || ''));
-      caixas.sort((a, b) => a.innerText.length - b.innerText.length);
-      const c = caixas[0];
-      if (!c) return null;
-      return [...c.querySelectorAll('tr')].map(tr => [...tr.querySelectorAll('td,th')].map(td => (td.innerText || '').trim())).filter(r => r.some(Boolean));
-    });
-    if (!linhas) { log(`${rotulo}: tabela de ticket médio não encontrada`); return null; }
+    // A grade só desenha as linhas visíveis: lê, rola a grade um pouco, lê de novo, até o fim.
     const mapa = new Map();
-    for (const r of linhas) {
-      const cel = r.filter(Boolean);
-      if (cel.length < 3) continue;
-      const [nome, at, tk] = cel.slice(-3);
-      if (!/^\d+$/.test(at) || !/^[\d,]+\.\d{2}$/.test(tk) || /^(Sum|Avg|Vendedor)\b/i.test(nome)) continue;
-      mapa.set(nome, (mapa.get(nome) || 0) + parseInt(at, 10));
+    let achou = false;
+    for (let passo = 0; passo < 30; passo++) {
+      const r = await page.evaluate(p => {
+        const caixas = [...document.querySelectorAll('.dx-dashboard-item-container, [class*="item-container"]')]
+          .filter(e => /dio por vendedor/i.test(e.innerText || '') && /Atendimentos/.test(e.innerText || ''));
+        caixas.sort((a, b) => a.innerText.length - b.innerText.length);
+        const c = caixas[0];
+        if (!c) return null;
+        const linhas = [...c.querySelectorAll('tr')].map(tr => [...tr.querySelectorAll('td,th')].map(td => (td.innerText || '').trim())).filter(r => r.some(Boolean));
+        const rolaveis = [...c.querySelectorAll('*')].filter(e => e.scrollHeight > e.clientHeight + 5);
+        let fim = true;
+        for (const e of rolaveis) {
+          if (p === 0) e.scrollTop = 0;
+          else if (e.scrollTop + e.clientHeight < e.scrollHeight - 2) { e.scrollTop += Math.max(40, e.clientHeight * 0.7); fim = false; }
+        }
+        return { linhas, fim: p > 0 && fim };
+      }, passo);
+      if (!r) break;
+      achou = true;
+      for (const lin of r.linhas) {
+        const cel = lin.filter(Boolean);
+        if (cel.length < 3) continue;
+        const [nome, at, tk] = cel.slice(-3);
+        if (!/^\d+$/.test(at) || !/^[\d,]+\.\d{2}$/.test(tk) || /^(Sum|Avg|Vendedor)\b/i.test(nome)) continue;
+        mapa.set(nome, parseInt(at, 10));
+      }
+      if (r.fim) break;
+      await page.waitForTimeout(700);
     }
+    if (!achou) { log(`${rotulo}: tabela de ticket médio não encontrada`); return null; }
     const soma = [...mapa.values()].reduce((a, b) => a + b, 0);
     if (soma !== totalAtend) {
       log(`${rotulo}: atendimentos da tabela somam ${soma}, o Resumo diz ${totalAtend}; ignorado`);
