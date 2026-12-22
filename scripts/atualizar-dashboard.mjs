@@ -488,6 +488,31 @@ async function main() {
       diasUteis: { decorridos: decorridos, total: totalDU },
       prevPeriod: lerPrevPeriod(html),
     });
+    // Venda do dia e do mês por loja num arquivo aberto (sem senha), para a rotina do fechamento ler.
+    try {
+      const metasLoja = lerMetas(html);
+      const r2 = x => Math.round(x * 100) / 100;
+      const mesLoja = l => {
+        const m = mb.match(new RegExp(`"${l}":\\s*\\{total:\\s*([\\d.]+)`));
+        return (m ? parseFloat(m[1]) : 0) + hoje[l].total;
+      };
+      fs.writeFileSync('vendas-hoje.json', JSON.stringify({
+        atualizado: `${dataFmt} às ${t.hora}:${t.min}`,
+        dia: hojeISO,
+        hoje: {
+          total: r2(totalHoje),
+          atendimentos: atendHoje,
+          lojas: LOJAS.map(l => ({ loja: l, vendido: r2(hoje[l].total), atendimentos: hoje[l].atend })),
+        },
+        mes: {
+          total: r2(acumulado),
+          dias_uteis_decorridos: decorridos,
+          dias_uteis_total: totalDU,
+          lojas: LOJAS.map(l => ({ loja: l, vendido: r2(mesLoja(l)), meta: metasLoja[l] || 0 })),
+        },
+      }, null, 2) + '\n', 'utf8');
+      log('vendas-hoje.json gravado');
+    } catch (e) { log('vendas-hoje.json falhou (seguindo mesmo assim):', e.message); }
     fs.writeFileSync('resumo.txt',
       `Hoje: ${brl(totalHoje)} (${atendHoje} atendimentos)\n` +
       `Mês: ${brl(acumulado)} · dia útil ${fmtDU(decorridos)}/${fmtDU(totalDU)}\n` +

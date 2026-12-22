@@ -75,6 +75,8 @@ jobs:
           git add index.html
           # Ranking dos vendedores para a TV (só existe se a leitura deu certo).
           if [ -f vendedores.json ]; then git add vendedores.json; fi
+          # Venda do dia por loja, aberta para a rotina do fechamento.
+          if [ -f vendas-hoje.json ]; then git add vendas-hoje.json; fi
           if git diff --cached --quiet; then
             echo "Nada mudou — nada a commitar."
             exit 0

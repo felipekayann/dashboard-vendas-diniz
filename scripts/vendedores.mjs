@@ -137,16 +137,26 @@ function ligar(nomeBI, equipe) {
  * Lê os textos do gráfico na ordem em que aparecem: primeiro os nomes (eixo),
  * depois a escala (0K, 25K...), depois os valores de cada barra, na mesma ordem.
  */
-function daTela(textos) {
+function daTela(textos, nomesReserva) {
   if (!Array.isArray(textos) || !textos.length) return null;
-  const i = textos.findIndex(t => /^total vendido$/i.test(t));
-  const resto = textos.slice(i + 1).filter(t => !/^total vendido$/i.test(t));
+  // O título pode vir inteiro ("Total vendido") ou cortado ("Total vend..."), no começo ou no fim.
+  const resto = textos.filter(t => !/^total vend/i.test(t));
   const ehEscala = t => /^-?\d+([.,]\d+)?\s*[KMB]?$/i.test(t) && !/^[\d,]+\.\d{2}$/.test(t);
   const ehValor = t => /^-?[\d,]+\.\d{2}$/.test(t);
   // Nomes e valores saem na mesma ordem; a escala (0K, 25K...) pode vir antes ou depois dos nomes.
   const nomes = resto.filter(t => !ehEscala(t) && !ehValor(t));
   const valores = resto.filter(ehValor).map(t => parseFloat(t.replace(/,/g, '')));
-  if (!nomes.length) return null;
+  if (!nomes.length) {
+    // Com muitos vendedores o BI esconde os nomes do eixo e deixa só os valores.
+    // As barras saem em ordem alfabética, então os nomes vêm da tabela de atendimentos.
+    if (nomesReserva && nomesReserva.length && nomesReserva.length === valores.length) {
+      const ord = [...nomesReserva].sort((a, b) => { const x = semAcento(a), y = semAcento(b); return x < y ? -1 : x > y ? 1 : 0; });
+      log(`na tela: só valores (${valores.length}); nomes da tabela de atendimentos em ordem alfabética`);
+      return { origem: 'gráfico na tela (nomes da tabela)', alfabetica: true, valores: new Map(ord.map((n, k) => [n, valores[k]])) };
+    }
+    if (valores.length) log(`na tela: ${valores.length} valores sem nomes e ${nomesReserva ? nomesReserva.length : 0} nomes na tabela, não dá para casar`);
+    return null;
+  }
   if (nomes.length !== valores.length) {
     log(`na tela: ${nomes.length} nomes e ${valores.length} valores, não dá para casar`);
     return null;
@@ -173,7 +183,7 @@ export function gravarVendedores({ respostas, textos, totalMes, lojasMes, metas,
     const equipe = cfg.lojas.flatMap(l => l.vendedores.map(v => ({ ...v, loja: l.id, chave: semAcento(v.no_bi || v.nome) })));
     const conhecidos = [...new Set(equipe.map(v => v.chave.split(' ')[0]))];
 
-    const tela = daTela(textos);
+    const tela = daTela(textos, atendMes ? [...atendMes.keys()] : null);
     const cands = [...(tela ? [tela] : []), ...candidatos(respostas, conhecidos)];
     log(`${respostas.length} respostas do BI guardadas, ${cands.length} listas com nomes de vendedores`);
 
@@ -200,6 +210,28 @@ export function gravarVendedores({ respostas, textos, totalMes, lojasMes, metas,
         }
       }
       return false;
+    }
+
+    if (escolhido.alfabetica) {
+      // Confere o casamento por ordem: ninguém pode ter vendido hoje mais do que no mês,
+      // e os vendedores de cada loja não podem somar mais do que a loja.
+      const porLojaTela = new Map();
+      for (const [nomeBI, valor] of escolhido.valores) {
+        if (hoje && hoje.has(nomeBI) && hoje.get(nomeBI) > valor + 0.01) {
+          log(`casamento por ordem falhou: ${nomeBI} vendeu hoje ${hoje.get(nomeBI)} e no mês ${valor}; vendedores.json não foi alterado`);
+          return false;
+        }
+        const v = ligar(nomeBI, equipe);
+        if (v) porLojaTela.set(v.loja, (porLojaTela.get(v.loja) || 0) + valor);
+      }
+      for (const [loja, soma] of porLojaTela) {
+        const tot = ((lojasMes[`Loja ${loja}`] || {}).total) || 0;
+        if (soma > tot + Math.max(1, tot * 0.03)) {
+          log(`casamento por ordem falhou: vendedores da Loja ${loja} somam ${soma.toFixed(2)}, a loja vendeu ${tot.toFixed(2)}; vendedores.json não foi alterado`);
+          return false;
+        }
+      }
+      log('casamento por ordem conferido (hoje e soma por loja)');
     }
 
     const vendidoPor = new Map();          // vendedor do equipes.json -> valor
