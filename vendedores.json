@@ -1,5 +1,5 @@
 {
-  "atualizado": "24/12/2026 às 12:14",
+  "atualizado": "24/12/2026 às 13:14",
   "dias_uteis_restantes": 5,
   "degraus_vendedor": [
     0,
@@ -64,7 +64,7 @@
       "id": "02",
       "nome": "Umuarama",
       "meta": 140000,
-      "vendido": 87663.4,
+      "vendido": 89653.4,
       "vendedores": [
         {
           "nome": "Sabrina",
@@ -75,10 +75,10 @@
         },
         {
           "nome": "Luara",
-          "vendido": 44133.4,
-          "atendimentos": 35,
-          "ticket": 1260.95,
-          "hoje": 0
+          "vendido": 46123.4,
+          "atendimentos": 36,
+          "ticket": 1281.21,
+          "hoje": 1990
         }
       ],
       "ontem": {
@@ -104,7 +104,7 @@
       "id": "03",
       "nome": "Foz",
       "meta": 150000,
-      "vendido": 112184,
+      "vendido": 112582,
       "vendedores": [
         {
           "nome": "Jessica",
@@ -115,10 +115,10 @@
         },
         {
           "nome": "Ana",
-          "vendido": 30748,
-          "atendimentos": 22,
-          "ticket": 1397.64,
-          "hoje": 0
+          "vendido": 31146,
+          "atendimentos": 23,
+          "ticket": 1354.17,
+          "hoje": 398
         },
         {
           "nome": "Larissa",
@@ -217,14 +217,14 @@
       "id": "05",
       "nome": "Foz",
       "meta": 85000,
-      "vendido": 60838,
+      "vendido": 61578,
       "vendedores": [
         {
           "nome": "Rosiane",
-          "vendido": 31144,
-          "atendimentos": 25,
-          "ticket": 1245.76,
-          "hoje": 0
+          "vendido": 31884,
+          "atendimentos": 26,
+          "ticket": 1226.31,
+          "hoje": 740
         },
         {
           "nome": "Brenda",
@@ -297,14 +297,14 @@
       "id": "07",
       "nome": "",
       "meta": 110000,
-      "vendido": 110779.9,
+      "vendido": 112429.9,
       "vendedores": [
         {
           "nome": "Carolina",
-          "vendido": 53443,
-          "atendimentos": 36,
-          "ticket": 1484.53,
-          "hoje": 1000
+          "vendido": 55093,
+          "atendimentos": 38,
+          "ticket": 1449.82,
+          "hoje": 2650
         },
         {
           "nome": "Laís",
