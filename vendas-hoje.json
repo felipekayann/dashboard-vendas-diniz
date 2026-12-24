@@ -1,50 +1,50 @@
 {
-  "atualizado": "23/12/2026 às 20:31",
-  "dia": "2026-12-23",
+  "atualizado": "24/12/2026 às 00:43",
+  "dia": "2026-12-24",
   "hoje": {
-    "total": 31197.14,
-    "atendimentos": 24,
+    "total": 0,
+    "atendimentos": 0,
     "lojas": [
       {
         "loja": "Loja 01",
-        "vendido": 9458.14,
-        "atendimentos": 8
+        "vendido": 0,
+        "atendimentos": 0
       },
       {
         "loja": "Loja 02",
-        "vendido": 3150,
-        "atendimentos": 1
+        "vendido": 0,
+        "atendimentos": 0
       },
       {
         "loja": "Loja 03",
-        "vendido": 855,
-        "atendimentos": 2
+        "vendido": 0,
+        "atendimentos": 0
       },
       {
         "loja": "Loja 04",
-        "vendido": 6860,
-        "atendimentos": 5
+        "vendido": 0,
+        "atendimentos": 0
       },
       {
         "loja": "Loja 05",
-        "vendido": 1349,
-        "atendimentos": 2
+        "vendido": 0,
+        "atendimentos": 0
       },
       {
         "loja": "Loja 06",
-        "vendido": 4500,
-        "atendimentos": 2
+        "vendido": 0,
+        "atendimentos": 0
       },
       {
         "loja": "Loja 07",
-        "vendido": 5025,
-        "atendimentos": 4
+        "vendido": 0,
+        "atendimentos": 0
       }
     ]
   },
   "mes": {
-    "total": 822666.2,
-    "dias_uteis_decorridos": 20,
+    "total": 824016.2,
+    "dias_uteis_decorridos": 20.5,
     "dias_uteis_total": 25,
     "lojas": [
       {
@@ -79,7 +79,7 @@
       },
       {
         "loja": "Loja 07",
-        "vendido": 107279.9,
+        "vendido": 108629.9,
         "meta": 110000
       }
     ]
