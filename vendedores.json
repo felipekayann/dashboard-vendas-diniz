@@ -1,5 +1,5 @@
 {
-  "atualizado": "24/12/2026 às 10:14",
+  "atualizado": "24/12/2026 às 11:14",
   "dias_uteis_restantes": 5,
   "degraus_vendedor": [
     0,
@@ -297,14 +297,14 @@
       "id": "07",
       "nome": "",
       "meta": 110000,
-      "vendido": 108629.9,
+      "vendido": 109629.9,
       "vendedores": [
         {
           "nome": "Carolina",
-          "vendido": 52443,
-          "atendimentos": 35,
-          "ticket": 1498.37,
-          "hoje": 0
+          "vendido": 53443,
+          "atendimentos": 36,
+          "ticket": 1484.53,
+          "hoje": 1000
         },
         {
           "nome": "Laís",
