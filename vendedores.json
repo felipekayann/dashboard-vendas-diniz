@@ -1,6 +1,6 @@
 {
-  "atualizado": "24/12/2026 às 20:16",
-  "dias_uteis_restantes": 5,
+  "atualizado": "25/12/2026 às 00:23",
+  "dias_uteis_restantes": 4.5,
   "degraus_vendedor": [
     0,
     10000,
@@ -20,7 +20,7 @@
           "vendido": 62274.44,
           "atendimentos": 46,
           "ticket": 1353.79,
-          "hoje": 35
+          "hoje": 0
         },
         {
           "nome": "Emili",
@@ -38,24 +38,24 @@
         }
       ],
       "ontem": {
-        "dia": "23/12",
+        "dia": "24/12",
         "maior": {
-          "nome": "Emili",
-          "vendido": 4495
+          "nome": "Alandra",
+          "vendido": 35
         },
         "subiram": [],
         "vendas": [
           {
+            "nome": "Alandra",
+            "vendido": 35
+          },
+          {
             "nome": "Emili",
-            "vendido": 4495
+            "vendido": 0
           },
           {
             "nome": "Júlia",
-            "vendido": 3070
-          },
-          {
-            "nome": "Alandra",
-            "vendido": 1893.14
+            "vendido": 0
           }
         ]
       }
@@ -78,23 +78,23 @@
           "vendido": 46123.4,
           "atendimentos": 36,
           "ticket": 1281.21,
-          "hoje": 1990
+          "hoje": 0
         }
       ],
       "ontem": {
-        "dia": "23/12",
+        "dia": "24/12",
         "maior": {
-          "nome": "Sabrina",
-          "vendido": 3150
+          "nome": "Luara",
+          "vendido": 1990
         },
         "subiram": [],
         "vendas": [
           {
-            "nome": "Sabrina",
-            "vendido": 3150
+            "nome": "Luara",
+            "vendido": 1990
           },
           {
-            "nome": "Luara",
+            "nome": "Sabrina",
             "vendido": 0
           }
         ]
@@ -111,14 +111,14 @@
           "vendido": 48578,
           "atendimentos": 29,
           "ticket": 1675.1,
-          "hoje": 150
+          "hoje": 0
         },
         {
           "nome": "Ana",
           "vendido": 31146,
           "atendimentos": 23,
           "ticket": 1354.17,
-          "hoje": 398
+          "hoje": 0
         },
         {
           "nome": "Larissa",
@@ -129,20 +129,20 @@
         }
       ],
       "ontem": {
-        "dia": "23/12",
+        "dia": "24/12",
         "maior": {
           "nome": "Ana",
-          "vendido": 665
+          "vendido": 398
         },
         "subiram": [],
         "vendas": [
           {
             "nome": "Ana",
-            "vendido": 665
+            "vendido": 398
           },
           {
             "nome": "Jessica",
-            "vendido": 190
+            "vendido": 150
           },
           {
             "nome": "Larissa",
@@ -176,7 +176,7 @@
           "vendido": 24799,
           "atendimentos": 18,
           "ticket": 1377.72,
-          "hoje": 1000
+          "hoje": 0
         },
         {
           "nome": "Amanda",
@@ -187,23 +187,23 @@
         }
       ],
       "ontem": {
-        "dia": "23/12",
+        "dia": "24/12",
         "maior": {
-          "nome": "Roseli",
-          "vendido": 5410
+          "nome": "Monica",
+          "vendido": 1000
         },
         "subiram": [],
         "vendas": [
           {
-            "nome": "Roseli",
-            "vendido": 5410
+            "nome": "Monica",
+            "vendido": 1000
           },
           {
             "nome": "Maria Eduarda",
-            "vendido": 1450
+            "vendido": 0
           },
           {
-            "nome": "Monica",
+            "nome": "Roseli",
             "vendido": 0
           },
           {
@@ -224,7 +224,7 @@
           "vendido": 31884,
           "atendimentos": 26,
           "ticket": 1226.31,
-          "hoje": 740
+          "hoje": 0
         },
         {
           "nome": "Brenda",
@@ -235,16 +235,16 @@
         }
       ],
       "ontem": {
-        "dia": "23/12",
+        "dia": "24/12",
         "maior": {
           "nome": "Rosiane",
-          "vendido": 1349
+          "vendido": 740
         },
         "subiram": [],
         "vendas": [
           {
             "nome": "Rosiane",
-            "vendido": 1349
+            "vendido": 740
           },
           {
             "nome": "Brenda",
@@ -275,16 +275,13 @@
         }
       ],
       "ontem": {
-        "dia": "23/12",
-        "maior": {
-          "nome": "Brenda C.",
-          "vendido": 4500
-        },
+        "dia": "24/12",
+        "maior": null,
         "subiram": [],
         "vendas": [
           {
             "nome": "Brenda C.",
-            "vendido": 4500
+            "vendido": 0
           },
           {
             "nome": "Samia",
@@ -304,7 +301,7 @@
           "vendido": 55093,
           "atendimentos": 38,
           "ticket": 1449.82,
-          "hoje": 2650
+          "hoje": 0
         },
         {
           "nome": "Laís",
@@ -315,19 +312,19 @@
         }
       ],
       "ontem": {
-        "dia": "23/12",
+        "dia": "24/12",
         "maior": {
-          "nome": "Laís",
-          "vendido": 6375
+          "nome": "Carolina",
+          "vendido": 2650
         },
         "subiram": [],
         "vendas": [
           {
-            "nome": "Laís",
-            "vendido": 6375
+            "nome": "Carolina",
+            "vendido": 2650
           },
           {
-            "nome": "Carolina",
+            "nome": "Laís",
             "vendido": 0
           }
         ]
