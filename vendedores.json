@@ -1,5 +1,5 @@
 {
-  "atualizado": "26/12/2026 às 13:40",
+  "atualizado": "26/12/2026 às 14:14",
   "dias_uteis_restantes": 4.5,
   "degraus_vendedor": [
     0,
@@ -155,7 +155,7 @@
       "id": "04",
       "nome": "Brasil",
       "meta": 150000,
-      "vendido": 172533,
+      "vendido": 172915,
       "vendedores": [
         {
           "nome": "Maria Eduarda",
@@ -180,10 +180,10 @@
         },
         {
           "nome": "Amanda",
-          "vendido": 29500,
-          "atendimentos": 17,
-          "ticket": 1735.29,
-          "hoje": 0
+          "vendido": 29882,
+          "atendimentos": 18,
+          "ticket": 1660.11,
+          "hoje": 382
         }
       ],
       "ontem": {
