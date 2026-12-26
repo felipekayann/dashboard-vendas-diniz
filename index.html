@@ -196,7 +196,7 @@
       <div class="eyebrow">Faturômetro · Rede Diniz</div>
       <h1>Painel de Vendas</h1>
       <div class="sub">Período: 01/12/2026 a 31/12/2026 · 7 lojas</div>
-      <div class="updated"><span class="dot"></span> Atualizado em 25/12/2026 às 20:12</div>
+      <div class="updated"><span class="dot"></span> Atualizado em 26/12/2026 às 00:23</div>
     </div>
   </div>
 
@@ -234,8 +234,8 @@
 
     <div class="kpis">
       <div class="kpi">
-        <div class="label">Média por dia útil (20,5/25)</div>
-        <div class="value gold">R$ 40.591,67</div>
+        <div class="label">Média por dia útil (21,5/25)</div>
+        <div class="value gold">R$ 38.703,68</div>
         <div class="foot">Ritmo médio dos dias úteis já passados</div>
       </div>
       <div class="kpi">
@@ -301,13 +301,13 @@ if(sessionStorage.getItem('dinizAuth') === '1'){
 }
 </script>
 <script>
-const DIAS_UTEIS_DECORRIDOS = 20.5;// dias úteis já passados no mês (não conta domingo)
+const DIAS_UTEIS_DECORRIDOS = 21.5;// dias úteis já passados no mês (não conta domingo)
 const DIAS_UTEIS_TOTAL = 25;      // total de dias úteis do mês — atualize aqui a cada consulta
 
 // Saldo do mês já FECHADO até o dia anterior (por loja) — recalculado só na 1ª execução
 // de cada dia (consultando o BI com filtro dia 1 até ontem). Nas demais execuções do
 // mesmo dia isso permanece igual, e só o TODAY abaixo muda.
-const MONTH_BASE_DATE = "2026-12-24"; // até este dia (inclusive) o saldo abaixo já está fechado
+const MONTH_BASE_DATE = "2026-12-25"; // até este dia (inclusive) o saldo abaixo já está fechado
 const MONTH_BASE = {
   "Loja 01": {total: 211772.10, atend: 160},
   "Loja 02": {total: 89653.40, atend: 73},
@@ -322,17 +322,17 @@ const MONTH_BASE = {
 // Atualizado 1x/dia pela automação (junto com o MONTH_BASE), consultando o BI com o
 // filtro do mês anterior. Vendas brutas (sem descontar devoluções), igual ao BI.
 const PREV_PERIOD = {
-  label: "01/11 a 25/11",
-  total: 876027.17,
-  atend: 641,
+  label: "01/11 a 26/11",
+  total: 923712.17,
+  atend: 667,
   stores: {
-    "Loja 01": 226585.71,
-    "Loja 02": 111255.50,
-    "Loja 03": 130076.02,
-    "Loja 04": 168479.00,
-    "Loja 05": 62191.00,
+    "Loja 01": 240540.71,
+    "Loja 02": 112855.50,
+    "Loja 03": 144276.02,
+    "Loja 04": 176729.00,
+    "Loja 05": 67061.00,
     "Loja 06": 60561.92,
-    "Loja 07": 116878.02,
+    "Loja 07": 121688.02,
   },
 };
 
