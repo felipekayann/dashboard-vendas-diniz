@@ -1,5 +1,5 @@
 {
-  "atualizado": "28/12/2026 às 11:14",
+  "atualizado": "28/12/2026 às 12:14",
   "dias_uteis_restantes": 3.5,
   "degraus_vendedor": [
     0,
@@ -70,21 +70,21 @@
       "id": "02",
       "nome": "Umuarama",
       "meta": 140000,
-      "vendido": 96082.4,
+      "vendido": 98882.4,
       "vendedores": [
         {
           "nome": "Sabrina",
-          "vendido": 44139,
-          "atendimentos": 34,
-          "ticket": 1298.21,
-          "hoje": 0
+          "vendido": 44939,
+          "atendimentos": 35,
+          "ticket": 1283.97,
+          "hoje": 800
         },
         {
           "nome": "Luara",
-          "vendido": 50693.4,
-          "atendimentos": 38,
-          "ticket": 1334.04,
-          "hoje": 4100
+          "vendido": 52693.4,
+          "atendimentos": 39,
+          "ticket": 1351.11,
+          "hoje": 6100
         }
       ],
       "ontem": {
@@ -158,14 +158,14 @@
       "id": "04",
       "nome": "Brasil",
       "meta": 150000,
-      "vendido": 180645,
+      "vendido": 181144,
       "vendedores": [
         {
           "nome": "Maria Eduarda",
-          "vendido": 50323,
-          "atendimentos": 34,
-          "ticket": 1480.09,
-          "hoje": 250
+          "vendido": 50822,
+          "atendimentos": 35,
+          "ticket": 1452.06,
+          "hoje": 749
         },
         {
           "nome": "Roseli",
@@ -257,14 +257,14 @@
       "id": "06",
       "nome": "Foz",
       "meta": 85000,
-      "vendido": 75160.8,
+      "vendido": 75790.8,
       "vendedores": [
         {
           "nome": "Brenda C.",
-          "vendido": 38565.9,
-          "atendimentos": 30,
-          "ticket": 1285.53,
-          "hoje": 0
+          "vendido": 39195.9,
+          "atendimentos": 31,
+          "ticket": 1264.38,
+          "hoje": 630
         },
         {
           "nome": "Samia",
