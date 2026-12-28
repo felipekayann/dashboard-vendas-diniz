@@ -1,5 +1,5 @@
 {
-  "atualizado": "28/12/2026 às 08:14",
+  "atualizado": "28/12/2026 às 09:14",
   "dias_uteis_restantes": 3.5,
   "degraus_vendedor": [
     0,
@@ -13,7 +13,7 @@
       "id": "01",
       "nome": "Toledo",
       "meta": 190000,
-      "vendido": 220081.1,
+      "vendido": 221681.1,
       "vendedores": [
         {
           "nome": "Alandra",
@@ -158,14 +158,14 @@
       "id": "04",
       "nome": "Brasil",
       "meta": 150000,
-      "vendido": 172915,
+      "vendido": 173165,
       "vendedores": [
         {
           "nome": "Maria Eduarda",
-          "vendido": 50073,
-          "atendimentos": 33,
-          "ticket": 1517.36,
-          "hoje": 0
+          "vendido": 50323,
+          "atendimentos": 34,
+          "ticket": 1480.09,
+          "hoje": 250
         },
         {
           "nome": "Roseli",
