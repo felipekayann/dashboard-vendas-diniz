@@ -1,19 +1,19 @@
 {
-  "atualizado": "28/12/2026 às 10:14",
+  "atualizado": "28/12/2026 às 11:14",
   "dia": "2026-12-28",
   "hoje": {
-    "total": 6815,
-    "atendimentos": 7,
+    "total": 18165,
+    "atendimentos": 11,
     "lojas": [
       {
         "loja": "Loja 01",
-        "vendido": 2990,
-        "atendimentos": 3
+        "vendido": 3340,
+        "atendimentos": 4
       },
       {
         "loja": "Loja 02",
-        "vendido": 0,
-        "atendimentos": 0
+        "vendido": 4100,
+        "atendimentos": 1
       },
       {
         "loja": "Loja 03",
@@ -22,8 +22,8 @@
       },
       {
         "loja": "Loja 04",
-        "vendido": 830,
-        "atendimentos": 2
+        "vendido": 7730,
+        "atendimentos": 4
       },
       {
         "loja": "Loja 05",
@@ -43,18 +43,18 @@
     ]
   },
   "mes": {
-    "total": 854323.2,
+    "total": 865673.2,
     "dias_uteis_decorridos": 22.5,
     "dias_uteis_total": 25,
     "lojas": [
       {
         "loja": "Loja 01",
-        "vendido": 223071.1,
+        "vendido": 223421.1,
         "meta": 190000
       },
       {
         "loja": "Loja 02",
-        "vendido": 91982.4,
+        "vendido": 96082.4,
         "meta": 140000
       },
       {
@@ -64,7 +64,7 @@
       },
       {
         "loja": "Loja 04",
-        "vendido": 173745,
+        "vendido": 180645,
         "meta": 150000
       },
       {
