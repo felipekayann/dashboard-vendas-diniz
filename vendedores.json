@@ -1,5 +1,5 @@
 {
-  "atualizado": "30/12/2026 às 12:14",
+  "atualizado": "30/12/2026 às 13:14",
   "dias_uteis_restantes": 1.5,
   "degraus_vendedor": [
     0,
@@ -13,7 +13,7 @@
       "id": "01",
       "nome": "Toledo",
       "meta": 190000,
-      "vendido": 248562.2,
+      "vendido": 249161.2,
       "vendedores": [
         {
           "nome": "Alandra",
@@ -24,10 +24,10 @@
         },
         {
           "nome": "Emili",
-          "vendido": 77828.7,
-          "atendimentos": 56,
-          "ticket": 1389.8,
-          "hoje": 1035
+          "vendido": 78427.7,
+          "atendimentos": 57,
+          "ticket": 1375.92,
+          "hoje": 1634
         },
         {
           "nome": "Júlia",
@@ -223,14 +223,14 @@
       "id": "05",
       "nome": "Foz",
       "meta": 85000,
-      "vendido": 65487,
+      "vendido": 65787,
       "vendedores": [
         {
           "nome": "Rosiane",
-          "vendido": 34293,
-          "atendimentos": 28,
-          "ticket": 1224.75,
-          "hoje": 200
+          "vendido": 34593,
+          "atendimentos": 29,
+          "ticket": 1192.86,
+          "hoje": 500
         },
         {
           "nome": "Brenda",
