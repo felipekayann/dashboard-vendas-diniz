@@ -1,5 +1,5 @@
 {
-  "atualizado": "30/12/2026 às 15:02",
+  "atualizado": "30/12/2026 às 15:14",
   "dias_uteis_restantes": 1.5,
   "degraus_vendedor": [
     0,
@@ -70,14 +70,14 @@
       "id": "02",
       "nome": "Umuarama",
       "meta": 140000,
-      "vendido": 109242.4,
+      "vendido": 110692.4,
       "vendedores": [
         {
           "nome": "Sabrina",
-          "vendido": 50589,
-          "atendimentos": 38,
-          "ticket": 1331.29,
-          "hoje": 5400
+          "vendido": 52039,
+          "atendimentos": 39,
+          "ticket": 1334.33,
+          "hoje": 6850
         },
         {
           "nome": "Luara",
